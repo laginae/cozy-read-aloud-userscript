@@ -1,4 +1,12 @@
-# 0.2.4
+# 0.3.0
+
+- Practice a sentence, play each 2, 3 or 5 times, or loop a panel selection. Repeats reuse prepared OpenRouter or MiMo audio. A missing cache ends the loop. Initial sentence splitting can increase calls.
+- Preview PDF pages and selections locally, and choose up to three shortcuts inside the isolated reader.
+- The compatibility panel supports local shadowing only. No new permissions, endpoints or persistent storage.
+
+新增默认关闭的跟读模式、本机 PDF 本页与选区预览、三个可选悬浮快捷按钮。在线重播复用缓存，首次逐句准备可能增加请求次数。兼容面板仅使用本机语音。
+
+## 0.2.4
 
 - The isolated PDF reader now infers supported chapter hierarchies in unbookmarked text PDFs. Page navigation remains the fallback.
 - Academic PDF reading skips complex equation blocks and preserves simple decorated variables, inclusive comparisons and standalone reference numbers, including in selected text.

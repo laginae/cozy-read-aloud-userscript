@@ -4,6 +4,7 @@ import { capturePdfSelection } from '../vendor/web/src/pdf-selection.js';
 import { bindReadingPreview } from '../vendor/web/src/reading-preview.js';
 import { formatPreviewSample } from '../vendor/web/src/speech-queue.js';
 import { passageSeek } from '../vendor/web/src/passage-seek.js';
+import { listeningTools } from '../vendor/web/src/listening-tools.js';
 import { SpeechPlayer } from './speech.js';
 import { ApiPlayer } from './api-player.js';
 import chunker from '../vendor/mobile/sentence-chunker.js';
@@ -14,7 +15,7 @@ const refresh = () => createIcons({ icons, attrs: { 'aria-hidden': 'true' } });
 const post = data => parent.postMessage({ cozy: true, ...data }, '*');
 const settings = { academic: true, mathMode: 'smart', mathLanguage: 'auto', skipHeaders: true, footnoteMode: 'body', tableMode: 'smart', academicTableRepeatHeaders: true };
 let doc = null, snapshot = null, loading = null, expanded = false, suspendedUntil = 0, sourceKind = '', currentItem = null;
-let player, requestedDocument = true;
+let player, tools, requestedDocument = true;
 const refreshPreview=bindReadingPreview($('academic-preview'),()=>settings,()=>'zh-CN',formatPreviewSample);
 const updatePassageSlider=passageSeek($('progress'),()=>player.queue,value=>player.seek(value),true);
 const notify = text => { $('notice').textContent = text; $('notice').hidden = !text; };
@@ -59,6 +60,7 @@ function highlight(item, scroll = true) {
 }
 function renderPlayer(p) {
   if (p !== player) return;
+  tools?.refresh();
   const running = p.state === 'playing' || p.state === 'paused';
   $('play').disabled = p.state === 'loading' || !!loading;
   $('play').ariaLabel = p.state === 'playing' ? '暂停' : p.state === 'paused' ? '继续' : '播放';
@@ -81,6 +83,7 @@ const apiPlayer = new ApiPlayer({settings:()=>($('engine').value==='mimo'
 player = nativePlayer;
 function stop() { const importing = !!loading; loading?.abort(); loading = null; player.stop(); $('play').disabled = false; if(importing) notify('已取消 PDF 解析。'); }
 function reset() {
+  tools?.clear();
   stop(); player.queue = []; player.index = 0; snapshot = null; currentItem = null;
   nativePlayer.queue=[];nativePlayer.index=0;
   apiPlayer.clearCache();$('api-consent').checked=false;$('mimo-consent').checked=false;
@@ -142,9 +145,24 @@ $('play').onclick = event => {
     let queue = scope === 'all' ? buildQueue(doc, settings) : selectionQueue(doc, snapshot, settings, scope === 'from');
     if($('engine').value==='mimo')queue=queue.flatMap(item=>chunker.splitTextForSpeechChunks(item.text,[200]).map(text=>({...item,text})));
     if (!queue.length) throw Error('没有可朗读的文字。扫描 PDF 需要先进行 OCR。');
-    player.start(queue);
+    player.start(queue,0,tools.take(),scope==='selected');
   } catch (error) { notify(error.message); }
 };
+tools=listeningTools({
+  anchor:$('settings-toggle'),reader:$('reader'),preferences:settings,documentForReading:()=>doc,
+  player:()=>player,selection:()=>selectionQueue(doc,snapshot,settings),
+  chooseSelection:()=>{ $('scope').value='selected';invalidateQueue(); },
+  perform(id) {
+    if (id==='stop') return stop();
+    if (id==='pause') return player.toggle();
+    if (id==='locate') {
+      const previous=$('follow').checked;
+      $('follow').checked=true;suspendedUntil=0;
+      try {highlight(currentItem);}finally{$('follow').checked=previous;}
+    } else player.seek(player.index+(id==='next'?1:id==='prev'?-1:0));
+  },
+});
+tools.refresh();
 $('stop').onclick = stop;
 $('previous').onclick = () => player.seek(player.index - 1);
 $('next').onclick = () => player.seek(player.index + 1);
@@ -196,7 +214,7 @@ $('settings-toggle').onclick = () => { $('settings').hidden = !$('settings').hid
 $('outline-toggle').onclick = () => { $('outline').hidden = !$('outline').hidden; $('outline-toggle').ariaExpanded = String(!$('outline').hidden); };
 $('open-pdf').onclick = () => $('pdf-file').click();
 $('pdf-file').onchange = () => { const file = $('pdf-file').files[0]; $('pdf-file').value = ''; void importPdf(file); };
-$('close').onclick = () => { stop();clearApi();$('engine').value='system';selectEngine();$('remote-voices').checked=false;updateVoices();post({type:'close'}); };
+$('close').onclick = () => { tools.clear();stop();clearApi();$('engine').value='system';selectEngine();$('remote-voices').checked=false;updateVoices();post({type:'close'}); };
 $('expand').onclick = () => { expanded = !expanded; post({type:'expand',value:expanded}); $('expand').innerHTML = `<i data-lucide="${expanded?'minimize-2':'maximize-2'}"></i>`; $('expand').title = $('expand').ariaLabel = expanded ? '缩小阅读面板' : '展开阅读面板'; refresh(); };
 for (const [id, mode] of [['article','article'],['web-selected','selected'],['web-from','from']]) $(id).onclick = () => {requestedDocument=true;post({type:'request',mode});};
 $('reader').addEventListener('wheel', () => { suspendedUntil = Date.now() + 4000; }, {passive:true});

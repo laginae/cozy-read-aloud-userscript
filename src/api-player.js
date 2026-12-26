@@ -1,3 +1,4 @@
+import * as practice from './practice.js';
 export const ENDPOINT = 'https://openrouter.ai/api/v1/audio/speech';
 export const MIMO_ENDPOINT = 'https://api.xiaomimimo.com/v1/chat/completions';
 export const MIMO_VOICES = ['白桦','苏打','冰糖','茉莉','Mia','Chloe','Milo','Dean'];
@@ -81,15 +82,19 @@ export class ApiPlayer {
     if(this.url)this.urls.revokeObjectURL(this.url);
     this.url=null;
   }
-  stop() {this.epoch++;this.pendingEnd=false;this.release();this.state='idle';this.onchange(this);}
-  clearCache() {this.queue=[];this.index=0;this.stop();this.cache.clear();}
-  start(queue,index=0) {
-    this.queue=[];this.index=0;
+  stop() {this.epoch++;practice.reset(this);this.pendingEnd=false;this.release();this.state='idle';this.onchange(this);}
+  clearCache() {this.stop();this.queue=[];this.index=0;this.cache.clear();this.onchange(this);}
+  available(index) {
+    const s=this.settings();
+    return this.cache.has(JSON.stringify([s.engine,s.model,s.voice,this.queue[index].text]));
+  }
+  start(queue,index=0,options,selection=false) {
     this.stop();
+    this.queue=[];this.index=0;
     const total=queue.reduce((n,item)=>n+item.text.length,0);
     if(total>MAX_SCOPE) {this.onerror(`本次朗读范围超过 ${MAX_SCOPE.toLocaleString('en-US')} 字符，请选择较小范围以控制费用。`);return;}
     try {if(queue.length)requestBody(queue[0].text,this.settings());}catch(error){this.onerror(error.message);return;}
-    this.queue=queue;this.index=Math.max(0,Math.min(queue.length-1,index));
+    practice.setup(this,queue,index,options,selection);
     if(queue.length)void this.speak();
   }
   async speak() {
@@ -103,6 +108,7 @@ export class ApiPlayer {
     try {
       let blob=this.cache.get(key);
       if(!blob){
+        if(this.practice?.visited.has(this.index)) throw Error('缓存已清理，已停止跟读，未重新合成。');
         const controller=this.controller=new AbortController();
         this.timer=setTimeout(()=>{timedOut=true;controller.abort();},this.timeout);
         blob=await requestAudio(item.text,s,controller.signal,this.fetcher);
@@ -115,6 +121,7 @@ export class ApiPlayer {
       this.url=this.urls.createObjectURL(blob);
       const audio=this.audio=new this.AudioClass(this.url);
       audio.playbackRate=this.rate();
+      this.practice?.began(this.index);
       let ended=false;
       audio.onended=()=>{
         if(token!==this.epoch||ended)return;ended=true;
@@ -131,14 +138,16 @@ export class ApiPlayer {
     }
   }
   toggle() {
+    if (practice.toggleGap(this)) return;
+    this.practice?.pause(this.state==='playing');
     if(this.state==='playing'){this.audio.pause();this.state='paused';this.onchange(this);}
     else if(this.state==='paused'){
-      if(this.pendingEnd){this.advance();return;}
+      if(this.pendingEnd){this.state='playing';this.advance();return;}
       const token=this.epoch;
       this.audio.play().then(()=>{if(token===this.epoch){this.state='playing';this.onchange(this);}}).catch(()=>{if(token===this.epoch){this.stop();this.onerror('浏览器无法恢复音频，请点击播放重试。');}});
     }
   }
-  advance(){this.pendingEnd=false;if(++this.index<this.queue.length)void this.speak();else{this.release();this.state='ended';this.onchange(this);}}
-  seek(index) {if(!this.queue.length)return;this.index=Math.max(0,Math.min(this.queue.length-1,index));void this.speak();}
+  advance(){practice.advance(this);}
+  seek(index){practice.move(this,index);}
   updateRate() {if(this.audio)this.audio.playbackRate=this.rate();}
 }

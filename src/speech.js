@@ -1,3 +1,4 @@
+import * as practice from './practice.js';
 export class SpeechPlayer {
   constructor({ synth, Utterance, voice, rate, onchange, onerror }) {
     Object.assign(this, { synth, Utterance, voice, rate, onchange, onerror });
@@ -9,16 +10,16 @@ export class SpeechPlayer {
   }
   stop() {
     this.epoch++;
+    practice.reset(this);
     this.utterance = null;
     this.pendingEnd = false;
     this.synth.cancel();
     this.state = 'idle';
     this.onchange(this);
   }
-  start(queue, index = 0) {
+  start(queue, index = 0, options, selection=false) {
     this.stop();
-    this.queue = queue;
-    this.index = Math.max(0, Math.min(queue.length - 1, index));
+    practice.setup(this,queue,index,options,selection);
     if (queue.length) this.speak();
   }
   speak() {
@@ -38,6 +39,7 @@ export class SpeechPlayer {
     u.lang = voice.lang;
     u.rate = this.rate();
     this.state = 'playing';
+    this.practice?.began(this.index);
     this.onchange(this);
     let ended = false;
     u.onend = () => {
@@ -52,14 +54,12 @@ export class SpeechPlayer {
       this.stop();
       this.onerror(`语音未能继续（${String(event.error || 'unknown')}）。请点击播放重试，或更换音色。`);
     };
-    try { this.synth.speak(u); } catch { this.stop(); this.onerror('浏览器拒绝启动语音，请点击播放后重试。'); }
+    try { this.synth.speak(u); if(this.synth.paused)this.synth.resume(); } catch { this.stop(); this.onerror('浏览器拒绝启动语音，请点击播放后重试。'); }
   }
-  advance() {
-    this.pendingEnd = false;
-    if (++this.index < this.queue.length) this.speak();
-    else { this.state = 'ended'; this.utterance = null; this.onchange(this); }
-  }
+  advance() { practice.advance(this); }
   toggle() {
+    if (practice.toggleGap(this)) return;
+    this.practice?.pause(this.state==='playing');
     if (this.state === 'playing') { this.state = 'paused'; this.synth.pause(); }
     else if (this.state === 'paused') {
       this.state = 'playing';
@@ -68,10 +68,5 @@ export class SpeechPlayer {
     }
     this.onchange(this);
   }
-  seek(index) {
-    if (!this.queue.length) return;
-    this.pendingEnd = false;
-    this.index = Math.max(0, Math.min(this.queue.length - 1, index));
-    this.speak();
-  }
+  seek(index) { practice.move(this,index); }
 }

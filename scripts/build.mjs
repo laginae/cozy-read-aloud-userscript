@@ -35,7 +35,7 @@ const reader = await build({...common,entryPoints:['src/reader.js'],plugins:[sha
   __PDF_WORKER__:JSON.stringify(await readFile('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','utf8')),
   __PDF_ASSETS__:JSON.stringify(pdfAssets),
 }});
-const css = (await readFile('src/reader.css','utf8'))+'\n'+(await readFile('vendor/web/public/pdf-text-layer.css','utf8'));
+const css = (await readFile('src/reader.css','utf8'))+'\n'+(await readFile('vendor/web/public/listening-tools.css','utf8'))+'\n'+(await readFile('vendor/web/public/pdf-text-layer.css','utf8'));
 const logo = 'data:image/png;base64,'+(await readFile('vendor/web/public/assets/cozy-cat.png')).toString('base64');
 const html = (await readFile('src/reader.html','utf8')).replace('__CSS__',()=>css).replace('__LOGO__',()=>logo).replace('__JS__',()=>reader.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'));
 const result = await build({...common,entryPoints:['src/userscript.js'],define:{__READER_HTML__:JSON.stringify(html)}});

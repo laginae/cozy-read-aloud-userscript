@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/laginae/cozy-read-aloud-web",
-  "commit": "cf187faa7fe85fadb5d812258cc204f5fe7f50ce",
+  "commit": "67bc767e4a9a45d2e1f97a598b7a63548343f69b",
   "files": [
     {
       "source": "LICENSE",
@@ -13,6 +13,11 @@
       "sha256": "2e4514fa8c3eb3b23b234d37012cb70c8fcb73faf85277c63103f6720d582f62"
     },
     {
+      "source": "public/listening-tools.css",
+      "target": "vendor/web/public/listening-tools.css",
+      "sha256": "2bf4a04cb84262b02420603de1cd02815b1635b353e45066a33d005f7a9cd0aa"
+    },
+    {
       "source": "public/pdf-text-layer.css",
       "target": "vendor/web/public/pdf-text-layer.css",
       "sha256": "bc38b8a1b9c988742ab64c7486ec9199ecf77301f4da2be08e406dd0e0b3e7dd"
@@ -20,7 +25,7 @@
     {
       "source": "src/documents.js",
       "target": "vendor/web/src/documents.js",
-      "sha256": "8ff9df14aedb04b27fea291c3561adeec014ae8c329d8c35c8790f4f8f1995b0"
+      "sha256": "174b0051a74a86ee5fe18eeb8dc14f9926d2cd57b80d523409620b8ea474b48f"
     },
     {
       "source": "src/follow.js",
@@ -33,6 +38,11 @@
       "sha256": "b09fdefc7258c510f71db8ddcc2bc39b37b3560898f1afbaca1f14a4f27f22b2"
     },
     {
+      "source": "src/listening-tools.js",
+      "target": "vendor/web/src/listening-tools.js",
+      "sha256": "ed77abc476eaedd67c52226989dbbc1842762c725d19a6c796632ddcb4027f30"
+    },
+    {
       "source": "src/passage-seek.js",
       "target": "vendor/web/src/passage-seek.js",
       "sha256": "7714939516a19e8a8d2fd406500c835ec06a744163f5f87984a8a03d5276db62"
@@ -43,6 +53,11 @@
       "sha256": "865e07e24b015c48ff27c3ad7f74ec5949e7ca4b5785c5fdbbe6608ceabc3ee5"
     },
     {
+      "source": "src/practice-session.js",
+      "target": "vendor/web/src/practice-session.js",
+      "sha256": "fb703d0051a386f721e844c43b36a397effcc2ea27f58b1f28584b41caa5c4d5"
+    },
+    {
       "source": "src/reading-preview.js",
       "target": "vendor/web/src/reading-preview.js",
       "sha256": "c8fe9f353e134eeaefcd1f43be57b7765af9d2f1cfcaacfa84b83f0efc067346"
@@ -50,7 +65,7 @@
     {
       "source": "src/speech-queue.js",
       "target": "vendor/web/src/speech-queue.js",
-      "sha256": "3618f1f2dbdfc184209f2fb966213f7c43c3a6959ad901991583058901ae1c97"
+      "sha256": "f1549f6e6fb1eeb94118f6f7456854830682122957602896effa58257450c1c4"
     },
     {
       "source": "src/table-data.js",
@@ -65,12 +80,12 @@
     {
       "source": "vendor/core/index.js",
       "target": "vendor/core/index.js",
-      "sha256": "8a5ada32053c643341721a1745d32e88a3aefab02f9f499e377bef4dfab5966b"
+      "sha256": "bc9656e8519b165f219593a75d819edab5a524031bfbe7a4308fa993ec8df9b4"
     },
     {
       "source": "vendor/core/package.json",
       "target": "vendor/core/package.json",
-      "sha256": "d33edb2dab0b84f078d63231fd52438421c18a7d1eb8a374f7c20d4e89477025"
+      "sha256": "e9b5ce922579187b153115bd43df77af9865460cd4e48234914973a687ba925e"
     },
     {
       "source": "vendor/core/src/academic-preview.js",
@@ -80,12 +95,17 @@
     {
       "source": "vendor/core/src/academic-speech.js",
       "target": "vendor/core/src/academic-speech.js",
-      "sha256": "879524667344b7617430058cc45c87f85e39b9f01fb1188a7acc529efa54d585"
+      "sha256": "7c2aaf7e612771a20ae69298f932c2e219225b0c396961de6ffeb0ea394a585b"
+    },
+    {
+      "source": "vendor/core/src/audio-checkpoint.js",
+      "target": "vendor/core/src/audio-checkpoint.js",
+      "sha256": "fceb7273a99d7f4df2ab2343e3bb7985c510e6b6ae3e3a6d3fb0ac4aeee96731"
     },
     {
       "source": "vendor/core/src/math-collections.js",
       "target": "vendor/core/src/math-collections.js",
-      "sha256": "36333ea4639028f4e01d0d1b01777ede86ee69041062f13b873f9b38e9e36224"
+      "sha256": "6cdcac130fd1eab6d5d3180da61d7e3c7f463898224ca34fa1d8824527ed304a"
     },
     {
       "source": "vendor/core/src/math-fractions.js",
@@ -108,9 +128,29 @@
       "sha256": "fbbbc76f71eccc7b964dfb9f7ebd255f84028293e13e1b436abf815591cb9b83"
     },
     {
+      "source": "vendor/core/src/pdf-display-blocks.js",
+      "target": "vendor/core/src/pdf-display-blocks.js",
+      "sha256": "e9fa583bb5258e16e6f5aa0f1b600894996ebd0c9b1629fe1fffbb771df5b84a"
+    },
+    {
+      "source": "vendor/core/src/pdf-heading-hierarchy.js",
+      "target": "vendor/core/src/pdf-heading-hierarchy.js",
+      "sha256": "5072ae782567d3d35959e749b8027a9965d6ecd618ac2c73f52509870d4c49bc"
+    },
+    {
       "source": "vendor/core/src/pdf-layout.js",
       "target": "vendor/core/src/pdf-layout.js",
       "sha256": "f764d8f6696dabcdb58ea1ff5dd16ccefb25121c0840ba3b1a7a2e95fbe40c66"
+    },
+    {
+      "source": "vendor/core/src/pdf-numbered-displays.js",
+      "target": "vendor/core/src/pdf-numbered-displays.js",
+      "sha256": "dd2c687b64ed48936770e892627ca55c722143d4da1b1d9958040b0fd39eaf00"
+    },
+    {
+      "source": "vendor/core/src/pdf-paper.js",
+      "target": "vendor/core/src/pdf-paper.js",
+      "sha256": "28581d551b1b7024ae13c7338b362222b1e897cdd9708f575ee5dab1694fafb2"
     },
     {
       "source": "vendor/core/src/playback-queue.js",
@@ -118,14 +158,29 @@
       "sha256": "72da68a951f25d8f55ff0e8ae5c2b59075a242c5af80e772525f48a281274e03"
     },
     {
+      "source": "vendor/core/src/practice.js",
+      "target": "vendor/core/src/practice.js",
+      "sha256": "5a190106f04998a29f61e013676eccd60ab3cbd9b484400f396cfbdf76b8c514"
+    },
+    {
+      "source": "vendor/core/src/pronunciation.js",
+      "target": "vendor/core/src/pronunciation.js",
+      "sha256": "72d80d2707f798b03494177113c4b67c503e3fe7e337dc5063a4b187031df681"
+    },
+    {
       "source": "vendor/core/src/reading-position.js",
       "target": "vendor/core/src/reading-position.js",
-      "sha256": "dc76c7fef8d1043ee9984caffaeb29a1c18431655daf490888897a98e97992d3"
+      "sha256": "0afae464ca9cc1688f8f30999de830b72e3e4d10938edfb7986aa2f721461653"
+    },
+    {
+      "source": "vendor/core/src/reading-profiles.js",
+      "target": "vendor/core/src/reading-profiles.js",
+      "sha256": "17414e62f8b34e886971c33adba273b380862e9f360d12c652c2c5b6178b4f73"
     },
     {
       "source": "vendor/core/src/semantic-chunker.js",
       "target": "vendor/core/src/semantic-chunker.js",
-      "sha256": "9cceab68fbc2f4423fae0e39a97ebe76f81d929080dc87f52b68e5f412e9286c"
+      "sha256": "f2d059060c8205beb5ed9114c1defaa48c39990538df98b67969cf147d0c0c00"
     },
     {
       "source": "vendor/core/src/structured-math.js",
@@ -173,9 +228,29 @@
       "sha256": "75d08ddc12846333143c3888925033b18f43a8b8495abe8fef0b67ac8332bea0"
     },
     {
+      "source": "vendor/mobile/pdf-numbered-displays.js",
+      "target": "vendor/mobile/pdf-numbered-displays.js",
+      "sha256": "c6c4b918bf3d5e4ceba6566d42632b0dd73dc45062361ab009a0e2a89ac48e29"
+    },
+    {
+      "source": "vendor/mobile/pdf-outline-detection.js",
+      "target": "vendor/mobile/pdf-outline-detection.js",
+      "sha256": "522db47da8000817e4b31f17ba26cba01c274472444a232af323e0d48e4697b0"
+    },
+    {
+      "source": "vendor/mobile/pdf-outline.js",
+      "target": "vendor/mobile/pdf-outline.js",
+      "sha256": "3c02768b8b06d2c56b9f7c74fb603a72549a7381215734364033361da31d0898"
+    },
+    {
+      "source": "vendor/mobile/pdf-paper.js",
+      "target": "vendor/mobile/pdf-paper.js",
+      "sha256": "d7eee63c6e525461f7b9df4badf3fc4e352f405920b0211532eb9af3b257b8f6"
+    },
+    {
       "source": "vendor/mobile/pdf-speech.js",
       "target": "vendor/mobile/pdf-speech.js",
-      "sha256": "15ab032b071c788212b29540a04718816942f6950927f3e0eb2466f52a75c438"
+      "sha256": "ec01f92962b290bf0ab203f7ac6baabda046847ece1189d229f62845fd670367"
     },
     {
       "source": "vendor/mobile/pdf-speech/academic-speech.js",
@@ -208,9 +283,14 @@
       "sha256": "eb87750fc3b83c236b0d661cd7ac56b9a59ce86338dee5711f9f34e929b7913a"
     },
     {
+      "source": "vendor/mobile/pdf-speech/pdf-math-bars.js",
+      "target": "vendor/mobile/pdf-speech/pdf-math-bars.js",
+      "sha256": "ceefe5d7c0b31149abcdc600b93d628fb8777d4311eb55af941a02e50c38c037"
+    },
+    {
       "source": "vendor/mobile/pdf-speech/pdf-math.js",
       "target": "vendor/mobile/pdf-speech/pdf-math.js",
-      "sha256": "749e45c77158f3673dd475390db054e3c5f95e993366b26fe586d440da46a373"
+      "sha256": "1f7ef37285a6a1f368f3e3b9aedfb2e305732b07b5bcef0e5b2352e0d5515bea"
     },
     {
       "source": "vendor/mobile/pdf-speech/structured-math.js",
@@ -225,42 +305,12 @@
     {
       "source": "vendor/mobile/sentence-chunker.js",
       "target": "vendor/mobile/sentence-chunker.js",
-      "sha256": "86e567b345b01e9ef741f3aea9a1dd1f8ba4fe249ec2dc5d33d200828614e766"
+      "sha256": "2079713cca17e0474bce1fb27bd63e31634a9b4d7fc4dcc876627e9896926a38"
     },
     {
       "source": "vendor/mobile/speech-text.js",
       "target": "vendor/mobile/speech-text.js",
       "sha256": "4dfd20787d709be38a4129d3d29a2bbb9521ed9391e3f1bffe3b90281199f858"
-    },
-    {
-      "source": "src/pdf-chapters.js",
-      "target": "vendor/web/src/pdf-chapters.js",
-      "sha256": "2ba2695715eb87e85fb2c22be59b994a82e8ba8d0c3e203c1d4589cff199f35e"
-    },
-    {
-      "source": "vendor/core/src/reading-profiles.js",
-      "target": "vendor/core/src/reading-profiles.js",
-      "sha256": "17414e62f8b34e886971c33adba273b380862e9f360d12c652c2c5b6178b4f73"
-    },
-    {
-      "source": "vendor/core/src/pdf-heading-hierarchy.js",
-      "target": "vendor/core/src/pdf-heading-hierarchy.js",
-      "sha256": "5072ae782567d3d35959e749b8027a9965d6ecd618ac2c73f52509870d4c49bc"
-    },
-    {
-      "source": "vendor/mobile/pdf-outline.js",
-      "target": "vendor/mobile/pdf-outline.js",
-      "sha256": "3c02768b8b06d2c56b9f7c74fb603a72549a7381215734364033361da31d0898"
-    },
-    {
-      "source": "vendor/mobile/pdf-outline-detection.js",
-      "target": "vendor/mobile/pdf-outline-detection.js",
-      "sha256": "522db47da8000817e4b31f17ba26cba01c274472444a232af323e0d48e4697b0"
-    },
-    {
-      "source": "vendor/mobile/pdf-speech/pdf-math-bars.js",
-      "target": "vendor/mobile/pdf-speech/pdf-math-bars.js",
-      "sha256": "ceefe5d7c0b31149abcdc600b93d628fb8777d4311eb55af941a02e50c38c037"
     }
   ]
 }

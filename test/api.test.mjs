@@ -50,6 +50,25 @@ function setup(fetcher=async()=>audio(),timeout=60000){
 }
 const tick=()=>new Promise(resolve=>setTimeout(resolve,10));
 const q=['First public sentence.','Second public sentence.','Third public sentence.'].map(text=>({text}));
+test('shadowing reuses both online voices and refuses a missing selection cache',async()=>{
+  for (const engine of ['openrouter','mimo']) {
+    const sent=[];
+    const {p,audios,errors}=setup(async(url,init)=>{
+      const body=JSON.parse(init.body);sent.push(body.input ?? body.messages.at(-1).content);
+      return engine==='openrouter'?audio():new Response(JSON.stringify({choices:[{finish_reason:'stop',message:{audio:{data:wave().toString('base64')}}}]}),{headers:{'content-type':'application/json'}});
+    });
+    p.settings=()=>({...settings,engine,voice:engine==='mimo'?MIMO_VOICES[0]:settings.voice});
+    const items=[{text:'We use x. Then try again.'}];
+    p.start(items,0,{mode:3,gap:0});await tick();
+    for(let i=0;i<6;i++){p.audio.onended();await tick();}
+    assert.equal(audios.length,6);assert.deepEqual(sent,['We use x.','Then try again.']);
+    assert.equal(p.state,'ended');assert.equal(p.practice,null);
+    p.start(items,0,{mode:'selection',gap:2},true);await tick();
+    p.audio.onended();p.toggle();assert.equal(p.practice.skipGap(),false);
+    p.cache.clear();p.toggle();p.practice.skipGap();await tick();
+    assert.equal(sent.length,3);assert.equal(p.state,'idle');assert.match(errors.at(-1),/without resending/);
+  }
+});
 test('API pause, resume, jump and stale callbacks do not replay old segments',async()=>{
   let count=0;const {p,audios,revoked}=setup(async()=>{count++;return audio();});
   p.start(q);await tick();const first=audios[0];p.toggle();p.toggle();await tick();assert.equal(count,1);p.seek(1);await tick();first.onended();assert.equal(p.index,1);assert.equal(count,2);

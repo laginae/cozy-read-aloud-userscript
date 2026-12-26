@@ -30,7 +30,11 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   const play=button(transport,'播放',Play,()=>{
     error.hidden=true;
     if(player.state==='playing'||player.state==='paused')player.toggle();
-    else if(queue.length)player.start(queue);
+    else if(queue.length) {
+      if (modeSelect.value==='selection' && sourceMode!=='selected') { notify('请先载入网页选区。');return; }
+      player.start(queue,0,{mode:modeSelect.value,gap:gap.value},sourceMode==='selected');
+      modeSelect.value='off';
+    }
   },true);
   button(transport,'停止',Square,()=>player.stop(),true);
   const next=button(transport,'下一段',SkipForward,()=>player.seek(player.index+1),true);
@@ -39,6 +43,16 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   const updatePassageSlider=passageSeek(progress,()=>player.queue,value=>player.seek(value),true);
   const error=element('p',panel);error.className='compat-error';error.hidden=true;error.setAttribute('role','status');
   const preview=element('div',panel);preview.className='compat-preview';
+  const practice=element('details',panel);
+  element('summary',practice,'跟读模式');
+  const modeSelect=element('select',element('label',practice,'重复方式'));
+  for(const [value,title] of [['off','关闭'],['loop','循环本句'],['2','每句 2 遍'],['3','每句 3 遍'],['5','每句 5 遍'],['selection','循环网页选区']])
+    modeSelect.append(new Option(title,value));
+  const gap=element('select',element('label',practice,'间隔'));
+  for(const value of ['0','1','2','3','match'])gap.append(new Option(value==='match'?'与朗读时长相同':value+' 秒',value));
+  gap.value='1';
+  const skip=button(practice,'跳过间隔',SkipForward,()=>player.practice?.skipGap());
+  const exit=button(practice,'退出跟读',X,()=>{player.practice?.configure({mode:'off'});render(player);});
   const voiceLabel=element('label',panel,'本机音色');const voice=element('select',voiceLabel);voice.ariaLabel='本机音色';
   const rateLabel=element('label',panel,'倍速');const rate=element('select',rateLabel);rate.ariaLabel='倍速';rate.title='新倍速从下一段生效';
   const tableLabel=element('label',panel,'表格朗读策略'),tableMode=element('select',tableLabel);
@@ -52,7 +66,7 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   const refreshPreview=bindReadingPreview(examples,()=>null,()=>'zh-CN',text=>speechText.sanitizeAcademicTextForSpeech(text,optionsFor(text)));
   for(const n of [.75,1,1.25,1.5,1.75,2])rate.append(new Option(n+'x',String(n),false,n===1));
   const link=element('a',panel,'独立阅读页');link.href='https://laginae.github.io/cozy-read-aloud-web/';link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';link.append(createElement(ExternalLink));
-  let queue=[],player,sourceBlocks=[];
+  let queue=[],player,sourceBlocks=[],sourceMode='';
   for(const control of [tableMode,repeatHeaders,fn,interval])control.onchange=event=>{if(event.isTrusted){refreshPreview();load(null);}};
   const voices=()=>speechSynthesis.getVoices().filter(v=>v.localService===true);
   const updateVoices=()=>{
@@ -66,10 +80,15 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
     play.ariaLabel=play.title=p.state==='playing'?'暂停':p.state==='paused'?'继续':'播放';
     play.replaceChildren(createElement(p.state==='playing'?Pause:Play));play.disabled=!queue.length;
     status.textContent=({idle:'已就绪',playing:'朗读中',paused:'已暂停',ended:'已读完'})[p.state]+(queue.length?` · ${Math.min(p.index+1,queue.length)}/${queue.length}`:'');
-    previous.disabled=!queue.length||p.index<=0;next.disabled=!queue.length||p.index>=queue.length-1;
-    updatePassageSlider(p.index,queue.length);
-    preview.textContent=queue[p.index]?.text||queue[0]?.text||'';
-    if(active)highlight(queue[p.index]?.source,true);else clear();
+    const units=p.queue.length?p.queue:queue;
+    const loop=active && p.practice?.mode!=='off' && p.practice;
+    if (loop) status.textContent=loop.mode==='selection'?'第 '+loop.selectionPass+' 遍':loop.pass+'/'+(loop.mode==='loop'?'∞':loop.mode);
+    modeSelect.disabled=gap.disabled=active;
+    skip.disabled=!loop?.waiting||p.state==='paused';exit.disabled=!loop;
+    previous.disabled=!units.length||p.index<=0;next.disabled=!units.length||p.index>=units.length-1;
+    updatePassageSlider(p.index,units.length);
+    preview.textContent=units[p.index]?.text||units[0]?.text||'';
+    if(active)highlight(units[p.index]?.source,true);else clear();
   };
   player=new SpeechPlayer({synth:speechSynthesis,Utterance:SpeechSynthesisUtterance,rate:()=>Number(rate.value),
     voice:text=>{const list=voices(),lang=/[\u3400-\u9fff]/.test(text)?'zh':'en';return list.find(v=>v.voiceURI===voice.value)||list.find(v=>v.lang.toLowerCase().startsWith(lang))||list[0];},
@@ -78,7 +97,7 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   function load(mode){
     player.stop();queue=[];player.queue=[];player.index=0;error.hidden=true;
     try{
-      if(mode){sourceBlocks=[];sourceBlocks=read(mode);}
+      if(mode){sourceMode=mode;sourceBlocks=[];sourceBlocks=read(mode);}
       queue=sourceBlocks.flatMap((block,source)=>{
         const options=optionsFor(block.text);
         const raw=block.table?[block.table.caption,core.formatTableForSpeech(block.table.headers,block.table.rows,options)].filter(Boolean).join('\n'):block.text;
