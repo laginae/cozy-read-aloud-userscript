@@ -1,12 +1,16 @@
-# Cozy Read Aloud: Web and PDF
+<img src="vendor/web/public/assets/cozy-cat.png" alt="CozyCat" width="80" align="right">
+
+# CozyCat Read Aloud - Web & PDF
+
+Listen to web articles, selected text and local PDFs in your browser, without Obsidian. Use local system voices by default, or opt in to **OpenRouter** and **Xiaomi MiMo** API voices.
+
+**[Get the userscript](https://github.com/laginae/cozy-read-aloud-userscript/releases/latest) · [Install and start](#install-and-start)** · English | [简体中文](README.zh-CN.md)
+
+By **CozyCat Contributors**
 
 **Full-body orange cat.** Choose the pet under Listening tools → Floating shortcuts to set size, motion, dragging and rest. In settings, preview natural pauses in prose or choose to keep punctuation or skip asides. Omitting asides can remove important information.
 
 **OpenRouter.** Five additional presets: Qwen3 TTS, Chatterbox, Voxtral, Inworld and MAI-Voice 2.1. Refresh uses public metadata only, without keys or text. Strict filtering needs a fresh catalog (one hour). In [privacy settings](https://openrouter.ai/settings/privacy), choose ZDR only for both groups and disable content logging and sharing. [No training does not mean zero retention](https://openrouter.ai/docs/guides/features/zdr).
-
-English | [简体中文](README.zh-CN.md)
-
-Listen to web articles, selected text and local PDFs in your browser, without Obsidian. Use local system voices by default, or opt in to **OpenRouter** and **Xiaomi MiMo** API voices.
 
 **Listening tools (0.3.0).** Use the repeat icon to preview a PDF page or selection on device, enable one-session shadowing, and choose up to three floating shortcuts inside the reader. Looping requires a selection inside the panel. Repeats use prepared online audio; a missing cache stops the loop. Sentence preparation can increase initial requests. The restrictive-site panel only offers device speech, without API or PDF controls.
 
@@ -27,6 +31,8 @@ Open **Reading preview** in voice settings to compare function, interval and tab
 
 The release ZIP includes a standalone `demo.html` with public sample text. Extract the entire ZIP before opening it. The demo loads the script directly, without Tampermonkey. There is no automatic update URL; import a newer release to update. Enable file-URL access only if you want Tampermonkey injection on local HTML files.
 
+**Updating?** Import the same file from Releases. The base name and namespace are unchanged to preserve the existing installation. Some managers may still show `Cozy Read Aloud - Web and PDF`. Confirm that the import updates your copy rather than enabling a second script.
+
 ## Reading Controls
 
 - **0.2.2 tables:** **Repeat table headers for each row** is on by default in both isolated and compatibility settings. Turn it off to read headings once, then row values. Recognized article/Markdown/HTML tables share Core 0.3.1; Smart / All / Skip policy remains independent. Partial selections and uncertain PDF layouts are not expanded.
@@ -37,15 +43,15 @@ The release ZIP includes a standalone `demo.html` with public sample text. Extra
 
 **Restricted sites such as GitHub:** if the isolated panel cannot start, version 0.2.1 switches to a local-voice compatibility panel after about six seconds; some restrictions can be detected immediately. It supports articles, selections, continuation, pause/resume, stop, segment jumps and speed. No site security protection needs to be disabled.
 
-The compatibility panel belongs to the host DOM, so it deliberately has **no API-key fields, remote voices or PDF file input**. Use the release ZIP's local `demo.html` for the full script interface. [Cozy Read Aloud Web](https://laginae.github.io/cozy-read-aloud-web/) is another standalone option, with its own separately maintained voice options. The link opens that page without automatically transferring your current text. The current script interface is Chinese.
+The compatibility panel belongs to the host DOM, so it deliberately has **no API-key fields, remote voices or PDF file input**. Use the release ZIP's local `demo.html` for the full script interface. [CozyCat Read Aloud Web](https://laginae.github.io/cozy-read-aloud-web/) is another standalone option, with its own separately maintained voice options. The link opens that page without automatically transferring your current text. The current script interface is Chinese.
 
 ## Local PDFs
 
-Native browser PDF viewers are protected browser interfaces and usually cannot host userscript buttons. Save the PDF first, then choose **打开 PDF** in the Cozy panel on a trusted webpage, or import it in the local demo.
+Native browser PDF viewers are protected browser interfaces and usually cannot host userscript buttons. Save the PDF first, then choose **打开 PDF** in the CozyCat panel on a trusted webpage, or import it in the local demo.
 
 The viewer includes the original pages, selectable text, selection-only reading, continuation, zoom, outline and highlights. PDF.js, CMaps and fonts are bundled: there are no runtime CDN downloads. PDF files and extracted PDF text are not passed to the host page. **If you enable API voices, text actually synthesized from your selected reading scope is sent to that provider.**
 
-Limits: 30 MiB, 120 pages and one million extracted characters. Split larger files first. Scanned PDFs need OCR before import; password-protected files must be lawfully unlocked. OCR and audio export are not included in this script; see the standalone Cozy web app for those workflows.
+Limits: 30 MiB, 120 pages and one million extracted characters. Split larger files first. Scanned PDFs need OCR before import; password-protected files must be lawfully unlocked. OCR and audio export are not included in this script; see the standalone CozyCat web app for those workflows.
 
 ## Voice Options
 
@@ -83,3 +89,7 @@ Node.js 24: `npm ci --ignore-scripts`, `npm test`, `npm run build`, then `npm st
 Shared public-source commits and hashes are recorded in `vendor/SOURCES.json` and verified at build time. Releases include third-party notices, SHA256 checksums and GitHub build provenance. This project does not modify the desktop or mobile Obsidian plugins.
 
 Report reproducible problems through [GitHub Issues](https://github.com/laginae/cozy-read-aloud-userscript/issues), with browser and Tampermonkey versions, steps and sanitized screenshots. **Do not attach API keys, private text or unauthorized PDFs.**
+
+## More from CozyCat
+
+[Obsidian desktop](https://github.com/laginae/note-reader-cosyvoice) · [Obsidian mobile](https://github.com/laginae/note-reader-mobile) · [Web app](https://laginae.github.io/cozy-read-aloud-web/) · [Qoder / VS Code](https://github.com/laginae/markdown-section-reader) · [CozyCat Reading Core](https://github.com/laginae/note-reader-core)

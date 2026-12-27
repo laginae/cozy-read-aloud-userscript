@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src blob:; connect-src https://openrouter.ai/api/v1/audio/speech https://openrouter.ai/api/v1/models https://openrouter.ai/api/v1/endpoints/zdr https://api.xiaomimimo.com/v1/chat/completions; base-uri 'none'; form-action 'none'">
-<title>Cozy Read Aloud</title><style>__CSS__</style></head><body>
-<header><img src="__LOGO__" width="34" height="34" alt=""><strong>Cozy Read Aloud</strong><button id="expand" class="icon" title="展开阅读面板" aria-label="展开阅读面板"><i data-lucide="maximize-2"></i></button><button id="close" class="icon" title="关闭并停止" aria-label="关闭并停止"><i data-lucide="x"></i></button></header>
+<meta name="author" content="CozyCat Contributors"><title>CozyCat Read Aloud - Web &amp; PDF</title><style>__CSS__</style></head><body>
+<header><img src="__LOGO__" width="34" height="34" alt=""><strong>CozyCat Read Aloud</strong><button id="expand" class="icon" title="展开阅读面板" aria-label="展开阅读面板"><i data-lucide="maximize-2"></i></button><button id="close" class="icon" title="关闭并停止" aria-label="关闭并停止"><i data-lucide="x"></i></button></header>
 <nav class="sources" aria-label="朗读来源"><button id="article"><i data-lucide="file-text"></i>网页正文</button><button id="web-selected"><i data-lucide="text-select"></i>网页选区</button><button id="web-from"><i data-lucide="list-start"></i>从选区继续</button><button id="open-pdf"><i data-lucide="folder-open"></i>打开 PDF</button><input id="pdf-file" type="file" accept=".pdf,application/pdf" hidden></nav>
 <div id="notice" role="status" hidden></div>
 <section class="controls" aria-label="播放控制">

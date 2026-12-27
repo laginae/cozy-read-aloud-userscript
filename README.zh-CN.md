@@ -1,12 +1,16 @@
-# Cozy 朗读：网页与 PDF
+<img src="vendor/web/public/assets/cozy-cat.png" alt="CozyCat" width="80" align="right">
+
+# CozyCat 朗读 - 网页与 PDF
+
+在浏览器中听网页文章、选中文字和本地 PDF，不需要安装 Obsidian。默认使用本机语音，也可选择 **OpenRouter** 或 **小米 MiMo** API 音色。
+
+**[下载油猴脚本](https://github.com/laginae/cozy-read-aloud-userscript/releases/latest) · [安装与开始](#安装与开始)** · [English](README.md) | 简体中文
+
+作者：**CozyCat Contributors**
 
 **全身小橘猫与朗读设置。** 在“听读工具 → 悬浮快捷按钮”选全身小橘猫，可调大小、动画、拖动和暂停休息。正文括号默认自然停顿，可在设置中预览或改为保留原标点、跳过括号及内容。跳过内容可能漏掉重要信息。
 
 **OpenRouter。** 新增 Qwen3 TTS、Chatterbox、Voxtral、Inworld 和 MAI-Voice 2.1。目录刷新只请求公开模型、音色与端点元数据，不发正文或密钥。严格筛选要求近一小时内的目录。请在[账户隐私设置](https://openrouter.ai/settings/privacy)对 Google 和其他模型都选 ZDR only，关闭日志和数据共享。[不用于训练不等于零留存](https://openrouter.ai/docs/guides/features/zdr)。
-
-[English](README.md) | 简体中文
-
-在浏览器中听网页文章、选中文字和本地 PDF，不需要安装 Obsidian。默认使用本机语音，也可选择 **OpenRouter** 或 **小米 MiMo** API 音色。
 
 **听读工具（0.3.0）**：点击循环图标可在本机预览 PDF 本页或选区、启用一次跟读，并选择最多三个面板内悬浮按钮。循环选区请先在面板正文中选择文字。首次逐句合成可能增加请求；重播复用在线音频，缓存不全时停止。严格安全策略下的兼容面板仅支持本机语音跟读，不接收密钥或文件。
 
@@ -27,6 +31,8 @@
 
 也可下载发布包，在解压后的 `demo.html` 中先试用公开示例。预览页自动加载脚本，不需要安装油猴。脚本没有自动更新地址，更新时请从 Releases 重新导入。仅在本地网页使用油猴注入时才需要“允许访问文件网址”，普通 HTTPS 网页不需要此权限。
 
+**从旧版更新：** 继续通过原来的 Releases 页面下载并导入同名文件。为兼容已有安装，脚本的基础名称和命名空间未变；部分管理器仍会显示旧名 `Cozy Read Aloud - Web and PDF`。请确认是在更新原脚本，避免同时启用两份。
+
 ## 日常操作
 
 - **网页正文**：提取当前已加载的文章。正文识别不准确时，请先在原网页选中文字，再打开面板。
@@ -39,15 +45,15 @@
 
 **GitHub 等受限网页：** 某些网站的内容安全策略会阻止隔离面板启动。0.2.1 会在等待约 6 秒后切换为本机语音兼容控制栏，支持正文、选区、从选区继续、暂停、停止、跳转和倍速；部分策略可立即识别。无需关闭网站安全保护或扩大扩展权限。
 
-兼容控制栏属于宿主网页，因此只使用浏览器标记为本机的音色，**不提供 API 密钥输入、联网音色或 PDF 文件导入**。需要这些功能时，使用发布包的本地 `demo.html`；[Cozy 网页版](https://laginae.github.io/cozy-read-aloud-web/) 也可独立打开，但音色选项与本脚本分别维护。兼容控制栏的“独立阅读页”链接只打开网页，不会自动传送当前正文。
+兼容控制栏属于宿主网页，因此只使用浏览器标记为本机的音色，**不提供 API 密钥输入、联网音色或 PDF 文件导入**。需要这些功能时，使用发布包的本地 `demo.html`；[CozyCat 网页版](https://laginae.github.io/cozy-read-aloud-web/) 也可独立打开，但音色选项与本脚本分别维护。兼容控制栏的“独立阅读页”链接只打开网页，不会自动传送当前正文。
 
 ## PDF 怎么读
 
-浏览器内置 PDF 查看器属于受保护界面，通常不能直接注入油猴按钮。请先将 PDF 保存到本地，再在可信普通网页的 Cozy 面板中点击 **打开 PDF**，或在本地预览页中导入。
+浏览器内置 PDF 查看器属于受保护界面，通常不能直接注入油猴按钮。请先将 PDF 保存到本地，再在可信普通网页的 CozyCat 面板中点击 **打开 PDF**，或在本地预览页中导入。
 
 PDF 显示原始页面和可选择的文字层，支持全文、只读选区、从选区继续、缩放、大纲及高亮。PDF.js、字体和字符映射随脚本附带，解析时无需下载 CDN 代码。原始 PDF 文件不会上传，也不会回传宿主页面；**启用在线音色后，选定朗读范围中实际合成的文字会发送给相应服务方**。
 
-支持上限：30 MiB、120 页、100 万个提取字符。大文件请先拆分；扫描件需要先做 OCR，密码保护文件需先合法解锁。本脚本暂不包含 OCR 和音频导出，可使用 Cozy 网页版的相应功能。
+支持上限：30 MiB、120 页、100 万个提取字符。大文件请先拆分；扫描件需要先做 OCR，密码保护文件需先合法解锁。本脚本暂不包含 OCR 和音频导出，可使用 CozyCat 网页版的相应功能。
 
 ## 三种语音方式
 
@@ -88,6 +94,10 @@ API 测试使用公开短文、占位密钥和模拟响应，**未调用付费�
 
 需要 Node.js 24。运行 `npm ci --ignore-scripts`、`npm test`、`npm run build`。`npm start` 只监听本机 `127.0.0.1:5199`。`npm run test:browser` 和 `npm run test:api-browser` 只使用公开示例与模拟音频。
 
-共享算法来自公开 Cozy 仓库，提交及哈希见 `vendor/SOURCES.json`，构建时逐项核验。发布资产附第三方许可、SHA256 和 GitHub 构建来源证明。桌面和移动 Obsidian 插件不会被此脚本修改。
+共享算法来自公开的 CozyCat 仓库，提交及哈希见 `vendor/SOURCES.json`，构建时逐项核验。发布资产附第三方许可、SHA256 和 GitHub 构建来源证明。桌面和移动 Obsidian 插件不会被此脚本修改。
 
 问题请到 [GitHub Issues](https://github.com/laginae/cozy-read-aloud-userscript/issues) 反馈，提供浏览器、Tampermonkey 版本、操作步骤和已脱敏截图。请勿提交密钥、私人正文或未经授权的 PDF。
+
+## CozyCat 系列
+
+[Obsidian 桌面版](https://github.com/laginae/note-reader-cosyvoice) · [Obsidian 移动版](https://github.com/laginae/note-reader-mobile) · [网页版](https://laginae.github.io/cozy-read-aloud-web/) · [Qoder / VS Code](https://github.com/laginae/markdown-section-reader) · [朗读核心库](https://github.com/laginae/note-reader-core)

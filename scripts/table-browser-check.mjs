@@ -28,12 +28,12 @@ try {
     await context.addInitScript({ content: `window.addEventListener('DOMContentLoaded',()=>{\n${source}\n},{once:true});` });
     const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message));
     await page.goto('https://public-table.test/');
-    await page.getByRole('button', { name: '打开 Cozy 朗读', exact: true }).click();
+    await page.getByRole('button', { name: '打开 CozyCat 朗读', exact: true }).click();
     let panel;
     if (compatibility) {
       panel = page.getByRole('region', { name: '兼容朗读面板' }); await panel.waitFor({ timeout: 15000 });
     } else {
-      const handle = await page.locator('iframe[title="Cozy Read Aloud 阅读面板"]').elementHandle();
+      const handle = await page.locator('iframe[title="CozyCat Read Aloud 阅读面板"]').elementHandle();
       panel = await handle.contentFrame(); await panel.locator('.prose').waitFor();
       await panel.getByRole('button', { name: '语音设置', exact: true }).click();
     }
@@ -80,7 +80,7 @@ try {
       const range = document.createRange(); range.selectNodeContents(document.getElementById('selected-cell'));
       getSelection().removeAllRanges(); getSelection().addRange(range);
     });
-    await page.getByRole('button', { name: '打开 Cozy 朗读', exact: true }).click();
+    await page.getByRole('button', { name: '打开 CozyCat 朗读', exact: true }).click();
     if (!compatibility) await panel.waitForFunction(() => document.querySelector('.prose')?.textContent.trim() === 'Pears');
     const selected = await readAll(); assert.equal(selected.trim(), 'Pears');
     assert.deepEqual(external, []); assert.deepEqual(errors, []);

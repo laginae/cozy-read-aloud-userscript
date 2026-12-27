@@ -9,8 +9,8 @@ if (window.top === window && !document.querySelector('[data-cozy-host]')) {
   const style = document.createElement('style');
   style.textContent = `:host{all:initial!important;position:fixed!important;inset:auto 16px 24px auto!important;z-index:2147483647!important;color-scheme:light!important}button{width:46px;height:46px;border:1px solid #b7d7d1;border-radius:50%;background:#147d73;color:white;box-shadow:0 3px 14px #0003;cursor:pointer;display:grid;place-items:center}button:focus-visible{outline:3px solid #e6ac38;outline-offset:3px}svg{width:22px;height:22px}iframe{position:fixed;right:12px;bottom:12px;width:min(440px,calc(100vw - 24px));height:min(740px,calc(100dvh - 24px));border:1px solid #b8c9c6;border-radius:8px;box-shadow:0 6px 32px #0003;background:white}iframe.wide{width:min(980px,calc(100vw - 24px));height:calc(100dvh - 24px)}[hidden]{display:none!important}.failure{font:14px/1.5 system-ui;background:white;color:#782424;max-width:300px;padding:12px;border:1px solid #c88;border-radius:6px}`;
   const launcher = document.createElement('button');
-  launcher.title = 'Cozy Read Aloud';
-  launcher.setAttribute('aria-label', '打开 Cozy 朗读');
+  launcher.title = 'CozyCat Read Aloud';
+  launcher.setAttribute('aria-label', '打开 CozyCat 朗读');
   launcher.append(createElement(Volume2));
   root.append(style, launcher);
   document.documentElement.append(host);
@@ -36,7 +36,7 @@ if (window.top === window && !document.querySelector('[data-cozy-host]')) {
     if(compat){launcher.hidden=true;compat.open(mode);return;}
     if (!frame) {
       frame = document.createElement('iframe');
-      frame.title = 'Cozy Read Aloud 阅读面板';
+      frame.title = 'CozyCat Read Aloud 阅读面板';
       // Opaque-origin sandbox: imported PDF bytes and text never return to the host page.
       frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
       frame.setAttribute('allow', 'autoplay');
@@ -97,10 +97,10 @@ if (window.top === window && !document.querySelector('[data-cozy-host]')) {
     }
   });
   if (typeof GM_registerMenuCommand === 'function') {
-    GM_registerMenuCommand('Cozy：朗读网页正文', () => show('article'));
-    GM_registerMenuCommand('Cozy：朗读选中文字', () => show('selected'));
-    GM_registerMenuCommand('Cozy：从选区继续', () => show('from'));
-    GM_registerMenuCommand('Cozy：打开 PDF 阅读面板', () => show());
+    GM_registerMenuCommand('CozyCat：朗读网页正文', () => show('article'));
+    GM_registerMenuCommand('CozyCat：朗读选中文字', () => show('selected'));
+    GM_registerMenuCommand('CozyCat：从选区继续', () => show('from'));
+    GM_registerMenuCommand('CozyCat：打开 PDF 阅读面板', () => show());
   }
   window.addEventListener('pagehide', () => { clearTimeout(timeout);clear();compat?.dispose();frame?.remove(); });
 }

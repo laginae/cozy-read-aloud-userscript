@@ -29,7 +29,7 @@ try{
     const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
     await page.goto('https://public-reading.test/');
     assert.equal(await page.evaluate(()=>window.inlineMarker),undefined);
-    await page.getByRole('button',{name:'打开 Cozy 朗读',exact:true}).click();
+    await page.getByRole('button',{name:'打开 CozyCat 朗读',exact:true}).click();
     const panel=page.getByRole('region',{name:'兼容朗读面板'});
     await panel.waitFor({timeout:15000});
     assert.match(await panel.locator('.compat-preview').innerText(),/quiet morning|sun rises/i);
@@ -58,7 +58,7 @@ try{
     await panel.getByRole('button',{name:'停止',exact:true}).click();
     await panel.getByRole('button',{name:'关闭并停止',exact:true}).click();
     await page.evaluate(()=>{const el=document.querySelector('article p:nth-of-type(2)');const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);});
-    await page.getByRole('button',{name:'打开 Cozy 朗读',exact:true}).click();
+    await page.getByRole('button',{name:'打开 CozyCat 朗读',exact:true}).click();
     assert.match(await panel.locator('.compat-preview').innerText(),/^A quiet path/);
     await panel.getByRole('button',{name:'从选区继续',exact:true}).click();
     await panel.getByRole('button',{name:'下一段',exact:true}).click();

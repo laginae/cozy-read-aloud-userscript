@@ -1,7 +1,16 @@
 import { chromium } from 'playwright';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+// Existing manual imports must keep their original base name and namespace.
+const source = await readFile('dist/cozy-read-aloud.user.js', 'utf8');
+const header = source.split('// ==/UserScript==', 1)[0];
+const fields = new Map([...header.matchAll(/^\/\/ @(\S+)\s+(.+)$/gm)].map(([, key, value]) => [key, value.trim()]));
+assert.equal(fields.get('name'), 'Cozy Read Aloud - Web and PDF');
+assert.equal(fields.get('namespace'), 'https://github.com/laginae');
+assert.equal(fields.get('name:en'), 'CozyCat Read Aloud - Web & PDF');
+assert.equal(fields.get('name:zh-CN'), 'CozyCat 朗读 - 网页与 PDF');
+assert.equal(fields.get('author'), 'CozyCat Contributors');
 const base=process.env.BASE_URL||'http://127.0.0.1:5199/';
 const browser=await chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL||'msedge'});
 await mkdir('output',{recursive:true});
@@ -23,9 +32,11 @@ try {
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);
   await page.evaluate(()=>{const p=document.querySelector('article p'); const hidden=document.createElement('span');hidden.style.display='none';hidden.textContent='HIDDEN_PRIVATE_SENTINEL';p.append(hidden);const input=document.createElement('input');input.value='INPUT_PRIVATE_SENTINEL';p.append(input);});
-  await page.getByRole('button',{name:'打开 Cozy 朗读',exact:true}).click();
-  const frame=await (await page.locator('iframe[title="Cozy Read Aloud 阅读面板"]').elementHandle()).contentFrame();
+  await page.getByRole('button',{name:'打开 CozyCat 朗读',exact:true}).click();
+  const frame=await (await page.locator('iframe[title="CozyCat Read Aloud 阅读面板"]').elementHandle()).contentFrame();
   await frame.locator('.prose').waitFor();
+  assert.equal(await frame.locator('header strong').innerText(), 'CozyCat Read Aloud');
+  assert.equal(await frame.locator('meta[name=author]').getAttribute('content'), 'CozyCat Contributors');
   assert.match(await frame.locator('.prose').innerText(),/清晨的公园/);
   assert.doesNotMatch(await frame.locator('.prose').innerText(),/PRIVATE_SENTINEL/);
   await frame.getByRole('button',{name:'播放',exact:true}).click();
@@ -45,7 +56,7 @@ try {
   await frame.getByRole('button',{name:'语音设置',exact:true}).click();
   await frame.getByRole('button',{name:'关闭并停止',exact:true}).click();
   await page.evaluate(()=>{const node=document.querySelector('article p').firstChild;const range=document.createRange();range.setStart(node,0);range.setEnd(node,10);getSelection().removeAllRanges();getSelection().addRange(range);});
-  await page.getByRole('button',{name:'打开 Cozy 朗读',exact:true}).click();
+  await page.getByRole('button',{name:'打开 CozyCat 朗读',exact:true}).click();
   await frame.waitForFunction(()=>document.querySelector('.prose')?.textContent.length===10);
   await frame.getByRole('button',{name:'从选区继续',exact:true}).click();
   await frame.waitForFunction(()=>document.querySelector('.prose')?.textContent.length>150);
@@ -135,7 +146,7 @@ try {
   for(const width of [768,390,320]) {
     await page.setViewportSize({width,height:844});
     await frame.waitForTimeout(180);
-    const box=await page.locator('iframe[title="Cozy Read Aloud 阅读面板"]').boundingBox();
+    const box=await page.locator('iframe[title="CozyCat Read Aloud 阅读面板"]').boundingBox();
     assert.ok(box.x>=0&&box.x+box.width<=width);
     const overflow=await frame.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
     assert.equal(overflow,false);
@@ -146,7 +157,7 @@ try {
   assert.equal(await frame.locator('#play').isDisabled(),false);
   assert.equal(await frame.locator('.pdf-page').count(),0);
   await frame.getByRole('button',{name:'关闭并停止',exact:true}).click();
-  await page.getByRole('button',{name:'打开 Cozy 朗读',exact:true}).waitFor();
+  await page.getByRole('button',{name:'打开 CozyCat 朗读',exact:true}).waitFor();
   assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);
   await writeFile('output/browser-check.json',JSON.stringify({passed:true,pdfSelection:true,pdfContinuation:true,pdfIsolation:true,pdfCanvasNonblank:true,pdfZoom:true,invalidPdfRecovery:true,webContinuation:true,hiddenTextExcluded:true,pauseResume:true,staleCallbacksRejected:true,localVoiceDefault:true,layouts,externalRequests:requests,errors,realSpeech:false,extensionManagerInstalled:false},null,2)+'\n');
   console.log('Browser checks passed: public page/PDF, selection, isolation, playback and responsive layouts. No external requests.');

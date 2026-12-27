@@ -63,7 +63,7 @@ jobs:
       - name: Package public release files
         working-directory: dist
         run: |
-          zip cozy-read-aloud-userscript.zip cozy-read-aloud.user.js demo.html README.md README.zh-CN.md docs/images/full-cat-demo.gif TESTING.md RELEASE_NOTES.md LICENSE THIRD-PARTY-NOTICES.txt
+          zip cozy-read-aloud-userscript.zip cozy-read-aloud.user.js demo.html README.md README.zh-CN.md docs/images/full-cat-demo.gif vendor/web/public/assets/cozy-cat.png TESTING.md RELEASE_NOTES.md LICENSE THIRD-PARTY-NOTICES.txt
           sha256sum cozy-read-aloud.user.js cozy-read-aloud-userscript.zip > SHA256SUMS.txt
       - name: Attest build
         uses: actions/attest-build-provenance@43d14bc2b83dec42d39ecae14e916627a18bb661
@@ -76,4 +76,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" --verify-tag --title "Cozy Read Aloud Userscript $RELEASE_TAG" --notes-file RELEASE_NOTES.md dist/cozy-read-aloud.user.js dist/cozy-read-aloud-userscript.zip dist/SHA256SUMS.txt dist/THIRD-PARTY-NOTICES.txt
+          gh release create "$RELEASE_TAG" --verify-tag --title "CozyCat Read Aloud - Web & PDF $RELEASE_TAG" --notes-file RELEASE_NOTES.md dist/cozy-read-aloud.user.js dist/cozy-read-aloud-userscript.zip dist/SHA256SUMS.txt dist/THIRD-PARTY-NOTICES.txt

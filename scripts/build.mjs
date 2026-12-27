@@ -3,7 +3,7 @@ import { readFile, readdir, writeFile, mkdir, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 const root = process.cwd();
-const { version } = JSON.parse(await readFile('package.json','utf8'));
+const { version, author } = JSON.parse(await readFile('package.json','utf8'));
 await mkdir('dist', { recursive:true });
 const sources = JSON.parse(await readFile('vendor/SOURCES.json','utf8'));
 for (const record of sources.files) {
@@ -40,16 +40,20 @@ const css = catStyle+'\n'+(await readFile('src/reader.css','utf8'))+'\n'+(await 
 const logo = 'data:image/png;base64,'+(await readFile('vendor/web/public/assets/cozy-cat.png')).toString('base64');
 const html = (await readFile('src/reader.html','utf8')).replace('__CSS__',()=>css).replace('__LOGO__',()=>logo).replace('__JS__',()=>reader.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'));
 const result = await build({...common,entryPoints:['src/userscript.js'],define:{__READER_HTML__:JSON.stringify(html),__CAT_STYLE__:JSON.stringify(catStyle)}});
+// Keep the base name and namespace stable so re-imports target the installed script.
 const header = `// ==UserScript==
 // @name         Cozy Read Aloud - Web and PDF
-// @name:zh-CN   Cozy 朗读 - 网页与 PDF
+// @name:en      CozyCat Read Aloud - Web & PDF
+// @name:en-US   CozyCat Read Aloud - Web & PDF
+// @name:zh      CozyCat 朗读 - 网页与 PDF
+// @name:zh-CN   CozyCat 朗读 - 网页与 PDF
 // @namespace    https://github.com/laginae
 // @version      ${version}
 // @description  Read webpages and local PDFs with system voices, or optional OpenRouter and MiMo API voices.
 // @description:zh-CN  网页正文、选区和本地 PDF 朗读；默认本机语音，可选 OpenRouter 和 MiMo API 音色。
 // @homepageURL  https://github.com/laginae/cozy-read-aloud-userscript
 // @supportURL   https://github.com/laginae/cozy-read-aloud-userscript/issues
-// @author       laginae
+// @author       ${author}
 // @license      MIT
 // @match        https://*/*
 // @match        http://*/*
@@ -67,6 +71,7 @@ await writeFile('dist/reader.html',html);
 await cp('public/demo.html','dist/demo.html');
 await mkdir('dist/docs/images', { recursive:true });
 await cp('docs/images/full-cat-demo.gif','dist/docs/images/full-cat-demo.gif');
+await cp('vendor/web/public/assets/cozy-cat.png','dist/vendor/web/public/assets/cozy-cat.png');
 for(const file of ['README.md','README.zh-CN.md','TESTING.md','RELEASE_NOTES.md','LICENSE'])await cp(file,'dist/'+file);
 const licenseFiles = ['vendor/web/LICENSE','vendor/core/LICENSE','node_modules/@mozilla/readability/LICENSE.md','node_modules/pdfjs-dist/LICENSE','node_modules/pdfjs-dist/cmaps/LICENSE','node_modules/pdfjs-dist/standard_fonts/LICENSE_FOXIT','node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION','node_modules/lucide/LICENSE','node_modules/marked/LICENSE.md','node_modules/dompurify/LICENSE'];
 let notices = '# Third-party notices\n\nThis bundle includes unchanged public reading algorithms from Cozy Read Aloud Web; provenance is recorded in vendor/SOURCES.json.\n';

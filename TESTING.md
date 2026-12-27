@@ -9,6 +9,8 @@
 - `npm run test:table-browser`: public fictional tables in the isolated reader and restrictive-CSP compatibility panel. Checks default-on headers, headers read once when disabled, unchanged smart omission, zero values, hidden-text exclusion, bounded cell selection and 390 px layout. Speech is mocked and all external requests are blocked.
 - `npm run test:tampermonkey`: optional local check against official installed Tampermonkey code, in a separate test-only profile under ignored `output/`. Imports the script using the manager UI and opens a page without a script tag, verifying genuine manager injection and MiMo settings. Set `TAMPERMONKEY_PATH` to extension program files only; never use a personal browser profile. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` can select an existing test browser.
 
+For the CozyCat rename regression, place the unmodified [v0.5.1 script](https://github.com/laginae/cozy-read-aloud-userscript/releases/download/v0.5.1/cozy-read-aloud.user.js) in `output/rename-baseline-v051/cozy-read-aloud.user.js`. Build the current script, then run the optional Tampermonkey check with `CHECK_UPGRADE_FROM_051=1`. The check verifies the original file's SHA-256 before importing it, requires a reinstall or update prompt for the new build, and exercises the renamed controls. It never imports into an existing profile.
+
 Browser tests expect the local preview server on port 5199. Set `BASE_URL` if different. They default to Edge; use `BROWSER_CHANNEL=chromium` with an installed Playwright Chromium for CI.
 
 Set `LIVE_GITHUB_CHECK=1` for the optional Tampermonkey test to visit this public repository in the isolated browser. No existing browser profile or account is used.

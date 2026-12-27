@@ -1,5 +1,6 @@
 {
   "name": "cozy-read-aloud-userscript",
+  "author": "CozyCat Contributors",
   "version": "0.5.1",
   "private": true,
   "type": "module",

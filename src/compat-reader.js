@@ -20,7 +20,7 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
     el.append(createElement(icon));if(iconOnly)el.className='icon';else el.append(document.createTextNode(label));
     el.onclick=event=>{if(event.isTrusted)action();};return el;
   }
-  const header=element('header',panel);element('h2',header,'Cozy · 本机语音');
+  const header=element('header',panel);element('h2',header,'CozyCat · 本机语音');
   button(header,'关闭并停止',X,()=>{player.stop();panel.hidden=true;close();},true);
   element('p',panel,'兼容模式：隔离面板未能启动。在线音色和 PDF 请在独立阅读页使用。').className='compat-note';
   const sources=element('div',panel);sources.className='compat-sources';

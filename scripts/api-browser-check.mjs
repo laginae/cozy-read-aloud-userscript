@@ -27,7 +27,7 @@ try{
     await route.fulfill(result).catch(()=>{});
   });
   const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(base);await page.getByRole('button',{name:'打开 Cozy 朗读',exact:true}).click();
+  await page.goto(base);await page.getByRole('button',{name:'打开 CozyCat 朗读',exact:true}).click();
   const frame=await (await page.locator('iframe').elementHandle()).contentFrame();
   await frame.locator('.prose').waitFor();
   await frame.getByRole('button',{name:'语音设置',exact:true}).click();
@@ -64,7 +64,7 @@ try{
   for(let n=0;n<100&&!release;n++)await frame.waitForTimeout(20);
   assert.ok(release);await frame.getByRole('button',{name:'停止',exact:true}).click();release();await frame.waitForTimeout(150);assert.equal(await frame.locator('#status').innerText(),'已就绪');
   await frame.getByRole('button',{name:'关闭并停止',exact:true}).click();
-  await page.getByRole('button',{name:'打开 Cozy 朗读',exact:true}).click();
+  await page.getByRole('button',{name:'打开 CozyCat 朗读',exact:true}).click();
   assert.equal(await frame.locator('#api-key').inputValue(),'');assert.equal(await frame.locator('#mimo-key').inputValue(),'');assert.equal(await frame.locator('#engine').inputValue(),'system');
   assert.equal(await frame.locator('#api-consent').isChecked(),false);assert.equal(await frame.locator('#mimo-consent').isChecked(),false);
   assert.deepEqual(blocked,[]);assert.deepEqual(errors,[]);
