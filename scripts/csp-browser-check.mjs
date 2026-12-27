@@ -36,11 +36,15 @@ try{
     assert.equal(await page.locator('iframe').count(),0);
     assert.equal(await panel.locator('input[type=password],input[type=file]').count(),0);
     assert.equal(await panel.getByRole('combobox',{name:'本机音色',exact:true}).locator('option').count(),2);
+    await panel.locator('summary').filter({hasText:'跟读与按钮样式'}).click();
+    await panel.getByRole('combobox',{name:'悬浮播放按钮样式'}).selectOption('cat-static');
+    await panel.locator('summary').filter({hasText:'跟读与按钮样式'}).click();
     await panel.getByRole('button',{name:'播放',exact:true}).evaluate(el=>el.click());
     assert.equal(await page.evaluate(()=>__spoken.length),0,'Synthetic host click must not start speech');
     await panel.getByRole('button',{name:'播放',exact:true}).click();
     await panel.getByRole('button',{name:'暂停',exact:true}).waitFor();
     assert.equal(await page.evaluate(()=>__spoken.at(-1).voice.localService),true);
+    assert.equal(await panel.locator('button[data-cozy-cat="cat-static"]').getAttribute('data-cat-phase'),'playing');
     await panel.getByRole('button',{name:'暂停',exact:true}).click();
     await panel.getByRole('button',{name:'继续',exact:true}).click();
     assert.equal(await page.evaluate(()=>__spoken.length),1);

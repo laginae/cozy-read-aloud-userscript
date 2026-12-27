@@ -1,4 +1,5 @@
 import { createElement, Play, Pause, Square, SkipBack, SkipForward, X, FileText, TextSelect, ListStart, ExternalLink } from 'lucide';
+import cat from '../vendor/mobile/cat-button.js';
 import { SpeechPlayer } from './speech.js';
 import chunker from '../vendor/mobile/sentence-chunker.js';
 import speechText from '../vendor/mobile/speech-text.js';
@@ -11,6 +12,7 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   const panel=document.createElement('section');panel.className='compat';panel.setAttribute('aria-label','兼容朗读面板');
   const style=document.createElement('style');
   style.textContent=`.compat{position:fixed;right:12px;bottom:12px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;background:#fff;color:#232d2b;border:1px solid #b8c9c6;border-radius:8px;box-shadow:0 6px 32px #0003;font:14px/1.5 system-ui,sans-serif;letter-spacing:0;padding:12px}.compat *{box-sizing:border-box}.compat header{display:flex;gap:8px;align-items:center}.compat h2{font-size:16px;margin:0;flex:1}.compat button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:36px;height:auto;padding:6px;border:1px solid #cbd7d2;border-radius:5px;background:white;color:inherit;box-shadow:none;font:inherit}.compat button:disabled{opacity:.45;cursor:default}.compat button:hover{background:#eef5f3}.compat .icon{width:36px;height:36px;flex:0 0 36px;padding:7px}.compat svg{width:18px;height:18px}.compat .compat-sources{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.compat .compat-sources button:last-child{grid-column:1/-1}.compat .compat-transport{display:flex;gap:8px;align-items:center}.compat .compat-state{flex:1;font-size:12px;min-width:0}.compat .compat-preview{max-height:180px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.8;border-block:1px solid #dde3e1;padding:10px 0;margin:10px 0}.compat .compat-note{font-size:12px;color:#5e6965;margin:8px 0}.compat .compat-error{font-size:13px;background:#fff3e6;color:#8a3b17;padding:8px;overflow-wrap:anywhere}.compat label{display:block;margin-top:8px;font-size:13px}.compat select{width:100%;min-height:36px;font:inherit;background:white;color:inherit;border:1px solid #cbd7d2;border-radius:4px;padding:5px}.compat input[type=range]{width:100%;accent-color:#147d73;margin:10px 0}.compat a{color:#147d73;display:inline-flex;align-items:center;gap:6px}.compat [hidden]{display:none!important}@media(max-width:350px){.compat{padding:8px}.compat .compat-transport{gap:5px}}`;
+  style.textContent += '\n'+__CAT_STYLE__;
   root.append(style,panel);
   function element(tag,parent,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent.append(el);return el;}
   function button(parent,label,icon,action,iconOnly=false){
@@ -44,7 +46,12 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   const error=element('p',panel);error.className='compat-error';error.hidden=true;error.setAttribute('role','status');
   const preview=element('div',panel);preview.className='compat-preview';
   const practice=element('details',panel);
-  element('summary',practice,'跟读模式');
+  element('summary',practice,'跟读与按钮样式');
+  const styleSelect=element('select',element('label',practice,'悬浮播放按钮样式'));
+  styleSelect.ariaLabel='悬浮播放按钮样式';
+  for(const [id,label] of [['standard','标准图标（默认）'],['cat-static','小橘猫 · 静态'],['cat-animated','小橘猫 · 动态']])
+    styleSelect.append(new Option(label,id));
+  styleSelect.onchange=()=>render(player);
   const modeSelect=element('select',element('label',practice,'重复方式'));
   for(const [value,title] of [['off','关闭'],['loop','循环本句'],['2','每句 2 遍'],['3','每句 3 遍'],['5','每句 5 遍'],['selection','循环网页选区']])
     modeSelect.append(new Option(title,value));
@@ -78,7 +85,9 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   const render=p=>{
     const active=p.state==='playing'||p.state==='paused';
     play.ariaLabel=play.title=p.state==='playing'?'暂停':p.state==='paused'?'继续':'播放';
-    play.replaceChildren(createElement(p.state==='playing'?Pause:Play));play.disabled=!queue.length;
+    const target=cat.floatingIconTarget(play,active?styleSelect.value:'standard',
+      p.state==='paused'?'paused':p.practice?.waiting?'resting':'playing');
+    target.replaceChildren(createElement(p.state==='playing'?Pause:Play));play.disabled=!queue.length;
     status.textContent=({idle:'已就绪',playing:'朗读中',paused:'已暂停',ended:'已读完'})[p.state]+(queue.length?` · ${Math.min(p.index+1,queue.length)}/${queue.length}`:'');
     const units=p.queue.length?p.queue:queue;
     const loop=active && p.practice?.mode!=='off' && p.practice;

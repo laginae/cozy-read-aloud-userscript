@@ -1,4 +1,10 @@
-# 0.3.0
+# 0.4.0
+
+Choose a static or animated orange cat for the floating playback button. The compatibility panel can use it on its existing local playback control. The standard icon remains the default. Respects reduced motion. No additional permissions, external assets or online speech requests.
+
+新增可选的静态和动态小橘猫悬浮播放按钮。默认保留标准图标，动态版遵循减少动态效果设置。兼容面板沿用本机语音，不新增权限和在线请求。
+
+## 0.3.0
 
 - Practice a sentence, play each 2, 3 or 5 times, or loop a panel selection. Repeats reuse prepared OpenRouter or MiMo audio. A missing cache ends the loop. Initial sentence splitting can increase calls.
 - Preview PDF pages and selections locally, and choose up to three shortcuts inside the isolated reader.

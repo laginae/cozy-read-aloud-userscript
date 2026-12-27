@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/laginae/cozy-read-aloud-web",
-  "commit": "67bc767e4a9a45d2e1f97a598b7a63548343f69b",
+  "commit": "4d7832fa168e3688cf66b430c8b6d4300d0992e1",
   "files": [
     {
       "source": "LICENSE",
@@ -11,6 +11,11 @@
       "source": "public/assets/cozy-cat.png",
       "target": "vendor/web/public/assets/cozy-cat.png",
       "sha256": "2e4514fa8c3eb3b23b234d37012cb70c8fcb73faf85277c63103f6720d582f62"
+    },
+    {
+      "source": "public/cat-button.css",
+      "target": "vendor/web/public/cat-button.css",
+      "sha256": "05d3a70fe3d2155cd02c0edcc4af3c04d0caae99ece0f1773a8679a42be7a509"
     },
     {
       "source": "public/listening-tools.css",
@@ -40,7 +45,7 @@
     {
       "source": "src/listening-tools.js",
       "target": "vendor/web/src/listening-tools.js",
-      "sha256": "ed77abc476eaedd67c52226989dbbc1842762c725d19a6c796632ddcb4027f30"
+      "sha256": "236e48b156f6d957923d82fcdf245d5d167b652265e69c04198355229f1584b2"
     },
     {
       "source": "src/passage-seek.js",
@@ -211,6 +216,11 @@
       "source": "vendor/mobile/LICENSE",
       "target": "vendor/mobile/LICENSE",
       "sha256": "a9d2578d42f61df71a23238c9d2526fda8634a0bfed6bf08580de5a7f87edbbb"
+    },
+    {
+      "source": "vendor/mobile/cat-button.js",
+      "target": "vendor/mobile/cat-button.js",
+      "sha256": "7dfa3bddcff941ecbf8b82838eb8b8dcd025d30460435b1e9d26c27cf1666d5e"
     },
     {
       "source": "vendor/mobile/package.json",
