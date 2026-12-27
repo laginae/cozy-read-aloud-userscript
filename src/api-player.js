@@ -1,3 +1,4 @@
+import catalog from '@laginae/note-reader-core/speech-catalog';
 import * as practice from './practice.js';
 export const ENDPOINT = 'https://openrouter.ai/api/v1/audio/speech';
 export const MIMO_ENDPOINT = 'https://api.xiaomimimo.com/v1/chat/completions';
@@ -12,7 +13,7 @@ export function requestBody(text, settings) {
   }
   if (!/^[\w.:-]+\/[\w.:-]+$/.test(settings.model || '') || !settings.voice?.trim() || settings.voice.length > 160)
     throw Error('请检查 OpenRouter 模型 ID 和音色 ID。');
-  return {model:settings.model,input:text,voice:settings.voice.trim(),response_format:'mp3',provider:{zdr:true,data_collection:'deny'}};
+  return {model:settings.model,input:text,voice:settings.voice.trim(),response_format:'mp3',provider:catalog.routerPolicy(settings.model,settings.strictSpeechRoutes)};
 }
 export async function requestAudio(text, settings, signal, fetcher = fetch) {
   const body = requestBody(text,settings);

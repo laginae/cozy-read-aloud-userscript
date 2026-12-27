@@ -1,4 +1,12 @@
-# 0.4.0
+# Cozy Read Aloud Userscript 0.5.0
+
+Full-body orange cat, adjustable motion, drag and pause rest. Try the prose punctuation options in the local preview. Five more OpenRouter presets, public model and voice refresh, and optional strict filtering. Refresh is manual, without keys or reading text. [Provider retention](https://openrouter.ai/docs/guides/features/zdr) also depends on account settings.
+
+全身小橘猫可调大小、动画及拖动；新增正文括号自然停顿、保留标点及跳过内容，可在设置中预览。OpenRouter 新增五款语音预设，支持手动刷新公开目录和可选严格筛选。刷新不发送密钥或正文。
+
+The local compatibility panel remains system-only. No new userscript grants or website matches.
+
+## 0.4.0
 
 Choose a static or animated orange cat for the floating playback button. The compatibility panel can use it on its existing local playback control. The standard icon remains the default. Respects reduced motion. No additional permissions, external assets or online speech requests.
 

@@ -49,7 +49,7 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   element('summary',practice,'跟读与按钮样式');
   const styleSelect=element('select',element('label',practice,'悬浮播放按钮样式'));
   styleSelect.ariaLabel='悬浮播放按钮样式';
-  for(const [id,label] of [['standard','标准图标（默认）'],['cat-static','小橘猫 · 静态'],['cat-animated','小橘猫 · 动态']])
+  for(const [id,label] of [['standard','标准图标（默认）'],['cat-static','小橘猫 · 静态'],['cat-animated','小橘猫 · 动态'],['cat-full','全身小橘猫']])
     styleSelect.append(new Option(label,id));
   styleSelect.onchange=()=>render(player);
   const modeSelect=element('select',element('label',practice,'重复方式'));
@@ -62,6 +62,8 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   const exit=button(practice,'退出跟读',X,()=>{player.practice?.configure({mode:'off'});render(player);});
   const voiceLabel=element('label',panel,'本机音色');const voice=element('select',voiceLabel);voice.ariaLabel='本机音色';
   const rateLabel=element('label',panel,'倍速');const rate=element('select',rateLabel);rate.ariaLabel='倍速';rate.title='新倍速从下一段生效';
+  const prose=element('select',element('label',panel,'正文括号读法'));prose.ariaLabel='正文括号读法';
+  for(const [v,label] of [['natural','自然停顿'],['keep','保留原始标点'],['omit','跳过括号及内容']])prose.add(new Option(label,v));
   const tableLabel=element('label',panel,'表格朗读策略'),tableMode=element('select',tableLabel);
   for(const [value,title]of [['smart','智能：跳过长数字表格'],['all','完整朗读表格'],['skip','跳过已识别表格']])tableMode.append(new Option(title,value));
   const repeatLabel=element('label',panel),repeatHeaders=element('input',repeatLabel);repeatHeaders.type='checkbox';repeatHeaders.checked=true;
@@ -69,12 +71,12 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   const choice=(title,options)=>{const el=element('select',element('label',panel,title));el.ariaLabel=title;for(const [value,label]of options)el.append(new Option(label,value));return el;};
   const fn=choice('简单函数读法',[['of','保留 of'],['compact','省略 of']]),interval=choice('区间读法',[['precise','保留端点条件'],['range','只读起点到终点']]);
   const examples=element('details',panel);element('summary',examples,'实际读法预览（本地文字）');
-  const optionsFor=text=>({academicMathMode:'smart',academicMathStyle:'concise',academicSkipNotice:true,academicTableMode:tableMode.value,academicTableRepeatHeaders:repeatHeaders.checked,academicFunctionStyle:fn.value,academicIntervalStyle:interval.value,mathReadingLanguage:/[\u3400-\u9fff]/.test(text)?'chinese':'english'});
+  const optionsFor=text=>({proseBrackets:prose.value,academicMathMode:'smart',academicMathStyle:'concise',academicSkipNotice:true,academicTableMode:tableMode.value,academicTableRepeatHeaders:repeatHeaders.checked,academicFunctionStyle:fn.value,academicIntervalStyle:interval.value,mathReadingLanguage:/[\u3400-\u9fff]/.test(text)?'chinese':'english'});
   const refreshPreview=bindReadingPreview(examples,()=>null,()=>'zh-CN',text=>speechText.sanitizeAcademicTextForSpeech(text,optionsFor(text)));
   for(const n of [.75,1,1.25,1.5,1.75,2])rate.append(new Option(n+'x',String(n),false,n===1));
   const link=element('a',panel,'独立阅读页');link.href='https://laginae.github.io/cozy-read-aloud-web/';link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';link.append(createElement(ExternalLink));
   let queue=[],player,sourceBlocks=[],sourceMode='';
-  for(const control of [tableMode,repeatHeaders,fn,interval])control.onchange=event=>{if(event.isTrusted){refreshPreview();load(null);}};
+  for(const control of [tableMode,repeatHeaders,fn,interval,prose])control.onchange=event=>{if(event.isTrusted){refreshPreview();load(null);}};
   const voices=()=>speechSynthesis.getVoices().filter(v=>v.localService===true);
   const updateVoices=()=>{
     const before=voice.value;voice.replaceChildren(new Option('自动匹配语言',''));

@@ -4,6 +4,7 @@ import { capturePdfSelection } from '../vendor/web/src/pdf-selection.js';
 import { bindReadingPreview } from '../vendor/web/src/reading-preview.js';
 import { formatPreviewSample } from '../vendor/web/src/speech-queue.js';
 import { passageSeek } from '../vendor/web/src/passage-seek.js';
+import { speechDirectory } from '../vendor/web/src/speech-directory.js';
 import { listeningTools } from '../vendor/web/src/listening-tools.js';
 import { SpeechPlayer } from './speech.js';
 import { ApiPlayer } from './api-player.js';
@@ -79,7 +80,7 @@ function renderPlayer(p) {
 const nativePlayer = new SpeechPlayer({ synth:speechSynthesis,Utterance:SpeechSynthesisUtterance,voice:chooseVoice,rate:()=>Number($('rate').value),onerror:notify,onchange:renderPlayer });
 const apiPlayer = new ApiPlayer({settings:()=>($('engine').value==='mimo'
   ? {engine:'mimo',key:$('mimo-key').value,model:'mimo-v2.5-tts',voice:$('mimo-voice').value,consent:$('mimo-consent').checked}
-  : {engine:'openrouter',key:$('api-key').value,model:$('api-model').value.trim(),voice:$('api-voice').value.trim(),consent:$('api-consent').checked}),rate:()=>Number($('rate').value),onchange:renderPlayer,onerror:notify});
+  : {engine:'openrouter',strictSpeechRoutes:$('speech-strict').checked,key:$('api-key').value,model:$('api-model').value.trim(),voice:$('api-voice').value.trim(),consent:$('api-consent').checked}),rate:()=>Number($('rate').value),onchange:renderPlayer,onerror:notify});
 player = nativePlayer;
 function stop() { const importing = !!loading; loading?.abort(); loading = null; player.stop(); $('play').disabled = false; if(importing) notify('已取消 PDF 解析。'); }
 function reset() {
@@ -169,7 +170,7 @@ $('next').onclick = () => player.seek(player.index + 1);
 $('rate').onchange = () => { if(player===apiPlayer)apiPlayer.updateRate();else if (player.state === 'playing' || player.state === 'paused') notify('新倍速从下一段开始生效。'); };
 function invalidateQueue(){ player.queue=[]; player.index=0; player.stop(); }
 $('scope').onchange = invalidateQueue;
-for(const [id,key] of [['academic','academic'],['table-mode','tableMode'],['table-repeat-headers','academicTableRepeatHeaders'],['function-style','academicFunctionStyle'],['interval-style','academicIntervalStyle']]){
+for(const [id,key] of [['academic','academic'],['prose-brackets','proseBrackets'],['table-mode','tableMode'],['table-repeat-headers','academicTableRepeatHeaders'],['function-style','academicFunctionStyle'],['interval-style','academicIntervalStyle']]){
   $(id).onchange=()=>{settings[key]=$(id).type==='checkbox'?$(id).checked:$(id).value;invalidateQueue();refreshPreview();};
 }
 $('remote-voices').onchange = () => { player.stop(); updateVoices(); };
@@ -191,11 +192,8 @@ function clearApi() {
 $('engine').onchange=selectEngine;
 $('clear-key').onclick=()=>{clearApi();notify('已清除会话密钥和音频缓存。');};
 $('clear-mimo').onclick=$('clear-key').onclick;
-$('api-preset').onchange=()=>{
-  apiPlayer.clearCache();$('api-consent').checked=false;
-  const custom=$('api-preset').value==='custom';$('custom-model').hidden=!custom;
-  if(!custom)$('api-model').value=$('api-preset').value;
-};
+speechDirectory({model:$('api-model'),preset:$('api-preset'),voice:$('api-voice'),custom:$('custom-model'),
+  strict:$('speech-strict'),language:()=>false,changed:()=>{apiPlayer.clearCache();$('api-consent').checked=false;}});
 for(const id of ['api-key','api-model','api-voice']) $(id).addEventListener('input',()=>{apiPlayer.clearCache();$('api-consent').checked=false;});
 for(const id of ['mimo-key','mimo-voice']) $(id).addEventListener('input',()=>{apiPlayer.clearCache();$('mimo-consent').checked=false;});
 $('api-consent').onchange=()=>{if(!$('api-consent').checked)apiPlayer.stop();};

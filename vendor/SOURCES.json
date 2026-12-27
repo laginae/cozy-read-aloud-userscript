@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/laginae/cozy-read-aloud-web",
-  "commit": "4d7832fa168e3688cf66b430c8b6d4300d0992e1",
+  "commit": "68bbaf313040a5adc744b6635126965a3881a883",
   "files": [
     {
       "source": "LICENSE",
@@ -15,7 +15,7 @@
     {
       "source": "public/cat-button.css",
       "target": "vendor/web/public/cat-button.css",
-      "sha256": "05d3a70fe3d2155cd02c0edcc4af3c04d0caae99ece0f1773a8679a42be7a509"
+      "sha256": "aa75dfa7fd7e4f9751260e95d1887f5ad1541621f3eec464e77372c9977d4cae"
     },
     {
       "source": "public/listening-tools.css",
@@ -45,7 +45,7 @@
     {
       "source": "src/listening-tools.js",
       "target": "vendor/web/src/listening-tools.js",
-      "sha256": "236e48b156f6d957923d82fcdf245d5d167b652265e69c04198355229f1584b2"
+      "sha256": "cb50b8704ac543ef1830cfc7be091a81bf5f88811aefafb7c517a9d4709b3a7d"
     },
     {
       "source": "src/passage-seek.js",
@@ -68,9 +68,14 @@
       "sha256": "c8fe9f353e134eeaefcd1f43be57b7765af9d2f1cfcaacfa84b83f0efc067346"
     },
     {
+      "source": "src/speech-directory.js",
+      "target": "vendor/web/src/speech-directory.js",
+      "sha256": "927d1cf580381d4a311225e43273d55ddf57d66c13b8b822553ead2f96e8f6e0"
+    },
+    {
       "source": "src/speech-queue.js",
       "target": "vendor/web/src/speech-queue.js",
-      "sha256": "f1549f6e6fb1eeb94118f6f7456854830682122957602896effa58257450c1c4"
+      "sha256": "4427d673760c52702d40baa5da83a2fcbc285ada7876a23e44d9dde4cc700e8a"
     },
     {
       "source": "src/table-data.js",
@@ -85,17 +90,17 @@
     {
       "source": "vendor/core/index.js",
       "target": "vendor/core/index.js",
-      "sha256": "bc9656e8519b165f219593a75d819edab5a524031bfbe7a4308fa993ec8df9b4"
+      "sha256": "457d74efa595754f86b6a6148d4381b31f0935ed072c45f715e90e46b9c9ab19"
     },
     {
       "source": "vendor/core/package.json",
       "target": "vendor/core/package.json",
-      "sha256": "e9b5ce922579187b153115bd43df77af9865460cd4e48234914973a687ba925e"
+      "sha256": "c9a76edb7488ecc58d316f8c692731c44dc9c564095a7f47f96dacc12f0ad9fb"
     },
     {
       "source": "vendor/core/src/academic-preview.js",
       "target": "vendor/core/src/academic-preview.js",
-      "sha256": "34d8b1933a25113dd418ea798f7e9ab2a952e526eeff2bc0d285a9b7d9a14b14"
+      "sha256": "9ee3729bc40b02f80169a7655d663e83980ce2e025245cc41e390753c63750a8"
     },
     {
       "source": "vendor/core/src/academic-speech.js",
@@ -173,6 +178,11 @@
       "sha256": "72d80d2707f798b03494177113c4b67c503e3fe7e337dc5063a4b187031df681"
     },
     {
+      "source": "vendor/core/src/prose.js",
+      "target": "vendor/core/src/prose.js",
+      "sha256": "7d7262e40aa6b5078e5b605c785c6a9c97b8709f8c547183bdc6f329e9206255"
+    },
+    {
       "source": "vendor/core/src/reading-position.js",
       "target": "vendor/core/src/reading-position.js",
       "sha256": "0afae464ca9cc1688f8f30999de830b72e3e4d10938edfb7986aa2f721461653"
@@ -180,12 +190,17 @@
     {
       "source": "vendor/core/src/reading-profiles.js",
       "target": "vendor/core/src/reading-profiles.js",
-      "sha256": "17414e62f8b34e886971c33adba273b380862e9f360d12c652c2c5b6178b4f73"
+      "sha256": "c0a8f4b327b0586b9c73b7279864f316efe8f6403db5fc75b027b8659f59c707"
     },
     {
       "source": "vendor/core/src/semantic-chunker.js",
       "target": "vendor/core/src/semantic-chunker.js",
       "sha256": "f2d059060c8205beb5ed9114c1defaa48c39990538df98b67969cf147d0c0c00"
+    },
+    {
+      "source": "vendor/core/src/speech-catalog.js",
+      "target": "vendor/core/src/speech-catalog.js",
+      "sha256": "648cfcf30c52ec22723ecc3ef686eac4df273e929536e474730fc2e2edb48b1c"
     },
     {
       "source": "vendor/core/src/structured-math.js",
@@ -200,7 +215,7 @@
     {
       "source": "vendor/core/src/text-cleaning.js",
       "target": "vendor/core/src/text-cleaning.js",
-      "sha256": "123a0ad3cdeb59613590802179d951e8e3edabf6768e510d11a30034fc6ce887"
+      "sha256": "8c512438b35d02c7ada70f101514cd1cbdee50c5f4e1a509bcdd61882d13ceb1"
     },
     {
       "source": "vendor/core/test/math-golden-fixtures.cjs",
@@ -220,7 +235,12 @@
     {
       "source": "vendor/mobile/cat-button.js",
       "target": "vendor/mobile/cat-button.js",
-      "sha256": "7dfa3bddcff941ecbf8b82838eb8b8dcd025d30460435b1e9d26c27cf1666d5e"
+      "sha256": "e6db230770600bd38e0f4667128e277765629f6618cf3e17c854f43ea071594c"
+    },
+    {
+      "source": "vendor/mobile/catalog-client.js",
+      "target": "vendor/mobile/catalog-client.js",
+      "sha256": "c5158c948bc8af2157c57c0acb215e9576a4a1d418751bb319cc708feb9cc730"
     },
     {
       "source": "vendor/mobile/package.json",
