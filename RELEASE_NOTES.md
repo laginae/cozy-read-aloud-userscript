@@ -1,4 +1,10 @@
-# Cozy Read Aloud Userscript 0.5.0
+# Cozy Read Aloud Userscript 0.5.1
+
+The full-body orange cat now renders with opaque face and body layers. This prevents outlines from showing through on themes that dim icons. Removed the extra drop shadow for this style only. Playback, dragging, saved preferences and permissions are unchanged.
+
+修正全身小橘猫的图层透明度，避免主题调暗图标时身体轮廓透过脸部。仅移除全身造型的额外投影，不改动头像、播放控制、拖动设置或权限。
+
+## 0.5.0
 
 Full-body orange cat, adjustable motion, drag and pause rest. Try the prose punctuation options in the local preview. Five more OpenRouter presets, public model and voice refresh, and optional strict filtering. Refresh is manual, without keys or reading text. [Provider retention](https://openrouter.ai/docs/guides/features/zdr) also depends on account settings.
 

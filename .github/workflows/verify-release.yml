@@ -63,7 +63,7 @@ jobs:
       - name: Package public release files
         working-directory: dist
         run: |
-          zip cozy-read-aloud-userscript.zip cozy-read-aloud.user.js demo.html README.md README.zh-CN.md TESTING.md RELEASE_NOTES.md LICENSE THIRD-PARTY-NOTICES.txt
+          zip cozy-read-aloud-userscript.zip cozy-read-aloud.user.js demo.html README.md README.zh-CN.md docs/images/full-cat-demo.gif TESTING.md RELEASE_NOTES.md LICENSE THIRD-PARTY-NOTICES.txt
           sha256sum cozy-read-aloud.user.js cozy-read-aloud-userscript.zip > SHA256SUMS.txt
       - name: Attest build
         uses: actions/attest-build-provenance@43d14bc2b83dec42d39ecae14e916627a18bb661

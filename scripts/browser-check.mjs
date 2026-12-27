@@ -116,6 +116,12 @@ try {
   const beforeStyle=await frame.evaluate(()=>__spoken.length);
   await frame.locator('#practice-open').click();
   await frame.locator('.cozy-listen-dialog summary').first().click();
+  await frame.locator('#floating-button-style').selectOption('cat-full');
+  await frame.locator('#practice-apply').click();
+  assert.deepEqual(await frame.locator('.cozy-quick [data-tool=pause]').locator('.cozy-pet, .cozy-pet-portrait').evaluateAll(layers=>
+    layers.map(el=>[getComputedStyle(el).opacity,getComputedStyle(el).filter])),[['1','none'],['1','none']]);
+  await frame.locator('#practice-open').click();
+  await frame.locator('.cozy-listen-dialog summary').first().click();
   await frame.locator('#floating-button-style').selectOption('standard');
   await frame.locator('#practice-apply').click();
   assert.equal(await frame.locator('.cozy-quick').isVisible(),false);

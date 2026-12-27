@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/laginae/cozy-read-aloud-web",
-  "commit": "68bbaf313040a5adc744b6635126965a3881a883",
+  "commit": "a60761887fbcb9a0f5d658984427d1c14902455f",
   "files": [
     {
       "source": "LICENSE",
@@ -15,7 +15,7 @@
     {
       "source": "public/cat-button.css",
       "target": "vendor/web/public/cat-button.css",
-      "sha256": "aa75dfa7fd7e4f9751260e95d1887f5ad1541621f3eec464e77372c9977d4cae"
+      "sha256": "e1871475e299d0478e104ddad8e1134d82037d2197abc5cd00e363c227659093"
     },
     {
       "source": "public/listening-tools.css",

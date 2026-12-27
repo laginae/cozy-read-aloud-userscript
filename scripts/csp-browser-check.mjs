@@ -46,6 +46,11 @@ try{
     assert.equal(await page.evaluate(()=>__spoken.at(-1).voice.localService),true);
     assert.equal(await panel.locator('button[data-cozy-cat="cat-static"]').getAttribute('data-cat-phase'),'playing');
     await panel.getByRole('button',{name:'暂停',exact:true}).click();
+    await panel.locator('summary').filter({hasText:'跟读与按钮样式'}).click();
+    await panel.getByRole('combobox',{name:'悬浮播放按钮样式'}).selectOption('cat-full');
+    await panel.locator('summary').filter({hasText:'跟读与按钮样式'}).click();
+    assert.deepEqual(await panel.locator('.cozy-pet, .cozy-pet-portrait').evaluateAll(layers=>
+      layers.map(el=>[getComputedStyle(el).opacity,getComputedStyle(el).filter])),[['1','none'],['1','none']]);
     await panel.getByRole('button',{name:'继续',exact:true}).click();
     assert.equal(await page.evaluate(()=>__spoken.length),1);
     await panel.getByRole('button',{name:'下一段',exact:true}).click();

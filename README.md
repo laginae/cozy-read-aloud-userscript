@@ -10,7 +10,11 @@ Listen to web articles, selected text and local PDFs in your browser, without Ob
 
 **Listening tools (0.3.0).** Use the repeat icon to preview a PDF page or selection on device, enable one-session shadowing, and choose up to three floating shortcuts inside the reader. Looping requires a selection inside the panel. Repeats use prepared online audio; a missing cache stops the loop. Sentence preparation can increase initial requests. The restrictive-site panel only offers device speech, without API or PDF controls.
 
-**Orange cat button.** Choose Static or Animated under **Listening tools → Floating shortcuts → Playback button** and apply. No extra shortcut is needed. In the compatibility panel, use the shadowing and style section to customize the existing button. Session only; the default icon and permissions are unchanged.
+**Orange cat button.** Choose a cat icon or the full-body cat under **Listening tools → Floating shortcuts → Playback button** and apply. No extra shortcut is needed. In the compatibility panel, use the shadowing and style section to customize the existing button. Session only; the default icon and permissions are unchanged.
+
+<img src="docs/images/full-cat-demo.gif" width="336" alt="The orange cat listens, opens its eyes on pause, then rests on the book in light and dark themes">
+
+Light and dark backgrounds, with the playback indicator on the right. The demo shortens the wait. With rest enabled, the cat settles down after 30 seconds on pause.
 
 ## Install and Start
 
