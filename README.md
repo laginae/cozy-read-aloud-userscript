@@ -8,6 +8,8 @@ Listen to web articles, selected text and local PDFs in your browser, without Ob
 
 By **CozyCat Contributors**
 
+**[0.6.0](RELEASE_NOTES.md)** · The isolated reader adds a sleep timer and optional leveling for online audio. Visible text on pages and PDFs is no longer treated as note comments. Closing the reader or revoking consent stops further requests; text already sent cannot be recalled.
+
 **Full-body orange cat.** Choose the pet under Listening tools → Floating shortcuts to set size, motion, dragging and rest. In settings, preview natural pauses in prose or choose to keep punctuation or skip asides. Omitting asides can remove important information.
 
 **OpenRouter.** Five additional presets: Qwen3 TTS, Chatterbox, Voxtral, Inworld and MAI-Voice 2.1. Refresh uses public metadata only, without keys or text. Strict filtering needs a fresh catalog (one hour). In [privacy settings](https://openrouter.ai/settings/privacy), choose ZDR only for both groups and disable content logging and sharing. [No training does not mean zero retention](https://openrouter.ai/docs/guides/features/zdr).

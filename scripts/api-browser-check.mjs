@@ -33,6 +33,12 @@ try{
   await frame.getByRole('button',{name:'语音设置',exact:true}).click();
   await frame.locator('#engine').selectOption('openrouter');
   await frame.locator('#api-key').fill('public-openrouter-placeholder');
+  assert.equal(await frame.locator('#api-preset').inputValue(),'hexgrad/kokoro-82m');
+  assert.equal(await frame.locator('#api-voice').inputValue(),'bf_emma');
+  assert.equal(await frame.locator('#play').evaluate(button => {
+    const { x, y, width, height } = button.getBoundingClientRect();
+    return document.elementFromPoint(x + width / 2, y + height / 2) === button;
+  }),true, 'A blur-triggered redraw must not steal the click from the button.');
   await frame.getByRole('button',{name:'播放',exact:true}).click();
   await frame.locator('#notice').filter({hasText:'授权'}).waitFor();assert.equal(requests.length,0);
   await frame.locator('#api-consent').check();

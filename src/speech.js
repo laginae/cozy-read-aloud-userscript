@@ -8,9 +8,10 @@ export class SpeechPlayer {
     this.epoch = 0;
     this.utterance = null;
   }
-  stop() {
+  stop(clear = false) {
     this.epoch++;
     practice.reset(this);
+    if (clear) { this.queue = []; this.index = 0; }
     this.utterance = null;
     this.pendingEnd = false;
     this.synth.cancel();
@@ -41,6 +42,7 @@ export class SpeechPlayer {
     this.state = 'playing';
     this.practice?.began(this.index);
     this.onchange(this);
+    if (token !== this.epoch) return;
     let ended = false;
     u.onend = () => {
       if (token !== this.epoch || ended) return;
@@ -54,7 +56,13 @@ export class SpeechPlayer {
       this.stop();
       this.onerror(`语音未能继续（${String(event.error || 'unknown')}）。请点击播放重试，或更换音色。`);
     };
-    try { this.synth.speak(u); if(this.synth.paused)this.synth.resume(); } catch { this.stop(); this.onerror('浏览器拒绝启动语音，请点击播放后重试。'); }
+    try {
+      this.synth.speak(u);
+      if(token===this.epoch && this.state==='playing' && this.synth.paused)this.synth.resume();
+    } catch {
+      if(token!==this.epoch)return;
+      this.stop(); this.onerror('浏览器拒绝启动语音，请点击播放后重试。');
+    }
   }
   advance() { practice.advance(this); }
   toggle() {

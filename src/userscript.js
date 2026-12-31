@@ -51,7 +51,11 @@ if (window.top === window && !document.querySelector('[data-cozy-host]')) {
     }
     frame.hidden = false;
     launcher.hidden = true;
-    if (ready && mode) load(mode);
+    if (ready) {
+      // Interrupt the old source even if the new selection cannot be read.
+      post({type:'source-change'});
+      if (mode) load(mode);
+    }
   }
   function openCompat(){
     clearTimeout(timeout);frame?.remove();frame=null;ready=false;launcher.hidden=true;
@@ -81,7 +85,7 @@ if (window.top === window && !document.querySelector('[data-cozy-host]')) {
     }
   }
   launcher.addEventListener('pointerdown', remember);
-  launcher.addEventListener('click', () => show(selected ? 'selected' : 'article'));
+  launcher.addEventListener('click', event => {if(event.isTrusted)show(selected ? 'selected' : 'article');});
   window.addEventListener('message', event => {
     if (!frame || event.source !== frame.contentWindow || event.origin !== 'null' || event.data?.cozy !== true) return;
     const data = event.data;
@@ -102,5 +106,9 @@ if (window.top === window && !document.querySelector('[data-cozy-host]')) {
     GM_registerMenuCommand('CozyCat：从选区继续', () => show('from'));
     GM_registerMenuCommand('CozyCat：打开 PDF 阅读面板', () => show());
   }
-  window.addEventListener('pagehide', () => { clearTimeout(timeout);clear();compat?.dispose();frame?.remove(); });
+  window.addEventListener('pagehide', () => {
+    clearTimeout(timeout);
+    compat?.dispose();frame?.remove();clear();
+    frame=compat=pending=selected=null;ready=false;blocks=[];launcher.hidden=false;
+  });
 }

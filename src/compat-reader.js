@@ -12,7 +12,7 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   const panel=document.createElement('section');panel.className='compat';panel.setAttribute('aria-label','兼容朗读面板');
   const style=document.createElement('style');
   style.textContent=`.compat{position:fixed;right:12px;bottom:12px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;background:#fff;color:#232d2b;border:1px solid #b8c9c6;border-radius:8px;box-shadow:0 6px 32px #0003;font:14px/1.5 system-ui,sans-serif;letter-spacing:0;padding:12px}.compat *{box-sizing:border-box}.compat header{display:flex;gap:8px;align-items:center}.compat h2{font-size:16px;margin:0;flex:1}.compat button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:36px;height:auto;padding:6px;border:1px solid #cbd7d2;border-radius:5px;background:white;color:inherit;box-shadow:none;font:inherit}.compat button:disabled{opacity:.45;cursor:default}.compat button:hover{background:#eef5f3}.compat .icon{width:36px;height:36px;flex:0 0 36px;padding:7px}.compat svg{width:18px;height:18px}.compat .compat-sources{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.compat .compat-sources button:last-child{grid-column:1/-1}.compat .compat-transport{display:flex;gap:8px;align-items:center}.compat .compat-state{flex:1;font-size:12px;min-width:0}.compat .compat-preview{max-height:180px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.8;border-block:1px solid #dde3e1;padding:10px 0;margin:10px 0}.compat .compat-note{font-size:12px;color:#5e6965;margin:8px 0}.compat .compat-error{font-size:13px;background:#fff3e6;color:#8a3b17;padding:8px;overflow-wrap:anywhere}.compat label{display:block;margin-top:8px;font-size:13px}.compat select{width:100%;min-height:36px;font:inherit;background:white;color:inherit;border:1px solid #cbd7d2;border-radius:4px;padding:5px}.compat input[type=range]{width:100%;accent-color:#147d73;margin:10px 0}.compat a{color:#147d73;display:inline-flex;align-items:center;gap:6px}.compat [hidden]{display:none!important}@media(max-width:350px){.compat{padding:8px}.compat .compat-transport{gap:5px}}`;
-  style.textContent += '\n'+__CAT_STYLE__;
+  style.textContent += '\n.compat button svg, .compat button svg * {pointer-events:none}\n'+__CAT_STYLE__;
   root.append(style,panel);
   function element(tag,parent,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent.append(el);return el;}
   function button(parent,label,icon,action,iconOnly=false){
@@ -21,7 +21,7 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
     el.onclick=event=>{if(event.isTrusted)action();};return el;
   }
   const header=element('header',panel);element('h2',header,'CozyCat · 本机语音');
-  button(header,'关闭并停止',X,()=>{player.stop();panel.hidden=true;close();},true);
+  button(header,'关闭并停止',X,()=>{resetPanel();panel.hidden=true;close();},true);
   element('p',panel,'兼容模式：隔离面板未能启动。在线音色和 PDF 请在独立阅读页使用。').className='compat-note';
   const sources=element('div',panel);sources.className='compat-sources';
   button(sources,'网页正文',FileText,()=>load('article'));
@@ -105,14 +105,18 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
     voice:text=>{const list=voices(),lang=/[\u3400-\u9fff]/.test(text)?'zh':'en';return list.find(v=>v.voiceURI===voice.value)||list.find(v=>v.lang.toLowerCase().startsWith(lang))||list[0];},
     onchange:render,onerror:text=>notify(voices().length?text:'浏览器没有提供本机音色。请安装系统语音，或在独立阅读页选择在线音色。')});
   voice.onchange=event=>{if(event.isTrusted)player.stop();};
+  function resetPanel(){
+    queue=[];sourceBlocks=[];sourceMode='';error.hidden=true;
+    player.stop(true);
+  }
   function load(mode){
-    player.stop();queue=[];player.queue=[];player.index=0;error.hidden=true;
+    queue=[];player.stop(true);error.hidden=true;
     try{
       if(mode){sourceMode=mode;sourceBlocks=[];sourceBlocks=read(mode);}
       queue=sourceBlocks.flatMap((block,source)=>{
         const options=optionsFor(block.text);
         const raw=block.table?[block.table.caption,core.formatTableForSpeech(block.table.headers,block.table.rows,options)].filter(Boolean).join('\n'):block.text;
-        const text=speechText.sanitizeAcademicTextForSpeech(raw,options);
+        const text=speechText.sanitizeExtractedTextForSpeech(raw,options);
         return chunker.splitTextForSpeechChunks(text,[240]).map(text=>({text,source}));
       });
       if(!queue.length)throw Error('没有可朗读的文字，请重新选择范围。');
@@ -122,7 +126,7 @@ export function createCompatReader(root, { read, highlight, clear, close }) {
   }
   speechSynthesis.addEventListener('voiceschanged',updateVoices);updateVoices();render(player);
   return {
-    open(mode){panel.hidden=false;if(mode||!queue.length)load(mode||'article');},
-    dispose(){player.stop();queue=[];sourceBlocks=[];speechSynthesis.removeEventListener('voiceschanged',updateVoices);panel.remove();style.remove();},
+    open(mode){panel.hidden=false;if(mode||!queue.length)load(mode||'article');else player.stop();},
+    dispose(){resetPanel();speechSynthesis.removeEventListener('voiceschanged',updateVoices);panel.remove();style.remove();},
   };
 }

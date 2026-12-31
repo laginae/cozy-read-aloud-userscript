@@ -1,4 +1,12 @@
-# Cozy Read Aloud Userscript 0.5.1
+# CozyCat Read Aloud Userscript 0.6.0
+
+- Improve PDF selection, tables, outlines, equations and literal punctuation in web text.
+- Set a sleep timer in the isolated reader. Use the next heading when available, otherwise stop after the current segment. Optional leveling only attenuates loud online audio.
+- Revoke consent or change credentials to drop pending work and stale audio. Previously transmitted requests cannot be recalled. The compatibility panel remains local-voice only. Existing script identity and permissions are unchanged.
+
+改进 PDF 选区、表格、目录、公式及网页标点。独立面板支持定时停止、读完本章停止（无标题时按段停止）和可选在线音量均衡。撤销授权或更换凭据时取消后续请求并清除旧音频，已发送的请求无法撤回。兼容面板仍仅使用本机音色，脚本标识和权限不变。
+
+## 0.5.1
 
 The full-body orange cat now renders with opaque face and body layers. This prevents outlines from showing through on themes that dim icons. Removed the extra drop shadow for this style only. Playback, dragging, saved preferences and permissions are unchanged.
 

@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/laginae/cozy-read-aloud-web",
-  "commit": "a60761887fbcb9a0f5d658984427d1c14902455f",
+  "commit": "e592b4b8c2b3d491225f9059ce030163ad021e8f",
   "files": [
     {
       "source": "LICENSE",
@@ -28,9 +28,14 @@
       "sha256": "bc38b8a1b9c988742ab64c7486ec9199ecf77301f4da2be08e406dd0e0b3e7dd"
     },
     {
+      "source": "src/browser-playback.js",
+      "target": "vendor/web/src/browser-playback.js",
+      "sha256": "6bd4646075dce70c66a37f2c9216642a704be1fc57e00f5f355287293ba5d0df"
+    },
+    {
       "source": "src/documents.js",
       "target": "vendor/web/src/documents.js",
-      "sha256": "174b0051a74a86ee5fe18eeb8dc14f9926d2cd57b80d523409620b8ea474b48f"
+      "sha256": "a520a1f9dcf34a980411dc6b77d0129df20f020da3160399c0cd3f08103b879b"
     },
     {
       "source": "src/follow.js",
@@ -53,9 +58,14 @@
       "sha256": "7714939516a19e8a8d2fd406500c835ec06a744163f5f87984a8a03d5276db62"
     },
     {
+      "source": "src/pdf-chapters.js",
+      "target": "vendor/web/src/pdf-chapters.js",
+      "sha256": "e089f6e07035a1a69e689a0d2de0ad5ad513d1d5ef462b47ed870c251bb270a5"
+    },
+    {
       "source": "src/pdf-selection.js",
       "target": "vendor/web/src/pdf-selection.js",
-      "sha256": "865e07e24b015c48ff27c3ad7f74ec5949e7ca4b5785c5fdbbe6608ceabc3ee5"
+      "sha256": "9609b997f95122215518f8e66cee0f1a1f79a87391b4ee06fe4d4226e077ef57"
     },
     {
       "source": "src/practice-session.js",
@@ -65,17 +75,17 @@
     {
       "source": "src/reading-preview.js",
       "target": "vendor/web/src/reading-preview.js",
-      "sha256": "c8fe9f353e134eeaefcd1f43be57b7765af9d2f1cfcaacfa84b83f0efc067346"
+      "sha256": "1dccaff64dfb8684302370601ffda6aeaa25ca12bdefad6ea1ee0270370f521e"
     },
     {
       "source": "src/speech-directory.js",
       "target": "vendor/web/src/speech-directory.js",
-      "sha256": "927d1cf580381d4a311225e43273d55ddf57d66c13b8b822553ead2f96e8f6e0"
+      "sha256": "db0ef9032139650684d6a27168591641e6f9001934cffd75eb2a7f4c5daa0ec8"
     },
     {
       "source": "src/speech-queue.js",
       "target": "vendor/web/src/speech-queue.js",
-      "sha256": "4427d673760c52702d40baa5da83a2fcbc285ada7876a23e44d9dde4cc700e8a"
+      "sha256": "9b3c9806eb3edf9e14010ef4fef025e1f075def2339bd6e28bec52b357ca30c3"
     },
     {
       "source": "src/table-data.js",
@@ -95,7 +105,7 @@
     {
       "source": "vendor/core/package.json",
       "target": "vendor/core/package.json",
-      "sha256": "c9a76edb7488ecc58d316f8c692731c44dc9c564095a7f47f96dacc12f0ad9fb"
+      "sha256": "d79eee61c390d708ec2bf016a1ff61bfbc7cc7025eeabbc0ac67e0ef22915c39"
     },
     {
       "source": "vendor/core/src/academic-preview.js",
@@ -105,12 +115,22 @@
     {
       "source": "vendor/core/src/academic-speech.js",
       "target": "vendor/core/src/academic-speech.js",
-      "sha256": "7c2aaf7e612771a20ae69298f932c2e219225b0c396961de6ffeb0ea394a585b"
+      "sha256": "4845475cc233efcc48960a806a71826c85ab92690e41b3e968e051f803f4ec9c"
     },
     {
       "source": "vendor/core/src/audio-checkpoint.js",
       "target": "vendor/core/src/audio-checkpoint.js",
       "sha256": "fceb7273a99d7f4df2ab2343e3bb7985c510e6b6ae3e3a6d3fb0ac4aeee96731"
+    },
+    {
+      "source": "vendor/core/src/command-language.js",
+      "target": "vendor/core/src/command-language.js",
+      "sha256": "25f60eff353593b86bd788825ffdfc1532bcaf40dca992971064afe03c8f6288"
+    },
+    {
+      "source": "vendor/core/src/markdown-syntax.js",
+      "target": "vendor/core/src/markdown-syntax.js",
+      "sha256": "e1a65ef6649f73adda0e6ee3afd8e5df1dc04353984a775093165180c712f373"
     },
     {
       "source": "vendor/core/src/math-collections.js",
@@ -138,6 +158,31 @@
       "sha256": "fbbbc76f71eccc7b964dfb9f7ebd255f84028293e13e1b436abf815591cb9b83"
     },
     {
+      "source": "vendor/core/src/media-session.js",
+      "target": "vendor/core/src/media-session.js",
+      "sha256": "0ed08388537ed1766fb8cfd06060fff2a9a3b41b17e2e63eabaa444fd9cb4764"
+    },
+    {
+      "source": "vendor/core/src/mini-outline-title.js",
+      "target": "vendor/core/src/mini-outline-title.js",
+      "sha256": "0ae5646a8173a8ea4656f8c60fa4adcaf421c9606104c61ed5027233b56f23f0"
+    },
+    {
+      "source": "vendor/core/src/openai-speech-policy.js",
+      "target": "vendor/core/src/openai-speech-policy.js",
+      "sha256": "ce7025a957b68d958d2884bcafe242317e9783f4ac1fb5c3829242f79bfe4a75"
+    },
+    {
+      "source": "vendor/core/src/openrouter-elevenlabs.js",
+      "target": "vendor/core/src/openrouter-elevenlabs.js",
+      "sha256": "0561f109dacb5eef7f2785105f0ccff4ad28d5488803ad01525a787e0d2acf90"
+    },
+    {
+      "source": "vendor/core/src/openrouter-pricing.js",
+      "target": "vendor/core/src/openrouter-pricing.js",
+      "sha256": "3fa741a020bed2a8448c6d385f5f1d9591ae5a2eb395ea66b30f987375c04875"
+    },
+    {
       "source": "vendor/core/src/pdf-display-blocks.js",
       "target": "vendor/core/src/pdf-display-blocks.js",
       "sha256": "e9fa583bb5258e16e6f5aa0f1b600894996ebd0c9b1629fe1fffbb771df5b84a"
@@ -153,14 +198,39 @@
       "sha256": "f764d8f6696dabcdb58ea1ff5dd16ccefb25121c0840ba3b1a7a2e95fbe40c66"
     },
     {
+      "source": "vendor/core/src/pdf-math-bars.js",
+      "target": "vendor/core/src/pdf-math-bars.js",
+      "sha256": "d677f477e21d6ca0093df468f59447a66e36e999fd89aae1e8d93edfd96e6d34"
+    },
+    {
+      "source": "vendor/core/src/pdf-math.js",
+      "target": "vendor/core/src/pdf-math.js",
+      "sha256": "3e38d718159fe7e9f7a075ab42db33bc79d2dea14cb3193baa05a1b19a2d3078"
+    },
+    {
       "source": "vendor/core/src/pdf-numbered-displays.js",
       "target": "vendor/core/src/pdf-numbered-displays.js",
       "sha256": "dd2c687b64ed48936770e892627ca55c722143d4da1b1d9958040b0fd39eaf00"
     },
     {
+      "source": "vendor/core/src/pdf-outline-detection.js",
+      "target": "vendor/core/src/pdf-outline-detection.js",
+      "sha256": "c4fb4b2c208c87efe633de2314466c4dbf995ffa20c7284e35b2bd2870820731"
+    },
+    {
       "source": "vendor/core/src/pdf-paper.js",
       "target": "vendor/core/src/pdf-paper.js",
-      "sha256": "28581d551b1b7024ae13c7338b362222b1e897cdd9708f575ee5dab1694fafb2"
+      "sha256": "876ba4e8694b356476bc179438c4027877d7925bbd553cdac329168a87a5dac2"
+    },
+    {
+      "source": "vendor/core/src/pdf-preview-details.js",
+      "target": "vendor/core/src/pdf-preview-details.js",
+      "sha256": "a9980257c3d38d49a977f1f2b0a5f40d8a584df64a21dbfd6314dd9d5bd76723"
+    },
+    {
+      "source": "vendor/core/src/playback-gain.js",
+      "target": "vendor/core/src/playback-gain.js",
+      "sha256": "abc7ba6020195cefdbd26ffd97fa79be9a28daa888ab3abd07242be36460bb2f"
     },
     {
       "source": "vendor/core/src/playback-queue.js",
@@ -183,9 +253,14 @@
       "sha256": "7d7262e40aa6b5078e5b605c785c6a9c97b8709f8c547183bdc6f329e9206255"
     },
     {
+      "source": "vendor/core/src/reader-message.js",
+      "target": "vendor/core/src/reader-message.js",
+      "sha256": "a2eedf6eda20430a282c9b2f77fd01e65a2a9f2c1afdef16075ca9bff6a6b2dc"
+    },
+    {
       "source": "vendor/core/src/reading-position.js",
       "target": "vendor/core/src/reading-position.js",
-      "sha256": "0afae464ca9cc1688f8f30999de830b72e3e4d10938edfb7986aa2f721461653"
+      "sha256": "0f2571deb7270b9e85c07b78a02c0416808c5181db2a5e29ce1383f28557d2e7"
     },
     {
       "source": "vendor/core/src/reading-profiles.js",
@@ -193,19 +268,49 @@
       "sha256": "c0a8f4b327b0586b9c73b7279864f316efe8f6403db5fc75b027b8659f59c707"
     },
     {
+      "source": "vendor/core/src/realtime-transcript.js",
+      "target": "vendor/core/src/realtime-transcript.js",
+      "sha256": "4af2099e93c25cff1a2d620aa52915507349b5a2a9ed8dc2c098862cfbc48c81"
+    },
+    {
       "source": "vendor/core/src/semantic-chunker.js",
       "target": "vendor/core/src/semantic-chunker.js",
       "sha256": "f2d059060c8205beb5ed9114c1defaa48c39990538df98b67969cf147d0c0c00"
     },
     {
+      "source": "vendor/core/src/sleep-plan.js",
+      "target": "vendor/core/src/sleep-plan.js",
+      "sha256": "a503433958082ac03622c966c80f70516dcc9f222b40383b0c071b695e67e922"
+    },
+    {
+      "source": "vendor/core/src/sleep-timer.js",
+      "target": "vendor/core/src/sleep-timer.js",
+      "sha256": "5149914a9e4e6d8560455105d37da25b0fcd04d426c05e0fc158b9a35edade6b"
+    },
+    {
       "source": "vendor/core/src/speech-catalog.js",
       "target": "vendor/core/src/speech-catalog.js",
-      "sha256": "648cfcf30c52ec22723ecc3ef686eac4df273e929536e474730fc2e2edb48b1c"
+      "sha256": "3862143141377678ca0b18b85e799caea978feed3e5caf42d41b35c9e78aa60a"
+    },
+    {
+      "source": "vendor/core/src/speech-options.js",
+      "target": "vendor/core/src/speech-options.js",
+      "sha256": "f731fd899a083088dcb7122715934159a71c5ff5f4174e2a57c22133abe9323d"
+    },
+    {
+      "source": "vendor/core/src/speech-safety.js",
+      "target": "vendor/core/src/speech-safety.js",
+      "sha256": "e5ef78bd8ab2f8c4b50c65f1be34fcd1e03bb857815ddd0c71de18b940b3ec50"
     },
     {
       "source": "vendor/core/src/structured-math.js",
       "target": "vendor/core/src/structured-math.js",
       "sha256": "ca3fd95eb95a4e9bd22a7fe8e5039344fc3d47ff77b82dd448c6fbd2de928c36"
+    },
+    {
+      "source": "vendor/core/src/synthesis-key.js",
+      "target": "vendor/core/src/synthesis-key.js",
+      "sha256": "bf049ca864fa18ecd5212493414a6cd89ca3fc6bd44ce6ccaedd4a57705d0308"
     },
     {
       "source": "vendor/core/src/task-state.js",
@@ -215,7 +320,12 @@
     {
       "source": "vendor/core/src/text-cleaning.js",
       "target": "vendor/core/src/text-cleaning.js",
-      "sha256": "8c512438b35d02c7ada70f101514cd1cbdee50c5f4e1a509bcdd61882d13ceb1"
+      "sha256": "c0616765babba443f12dd148848791bb382e9f8431cd104aaaaf40dd340fc029"
+    },
+    {
+      "source": "vendor/core/src/toolbar-entry.js",
+      "target": "vendor/core/src/toolbar-entry.js",
+      "sha256": "3bee6f5d669c345e602ae0a3ffa0d44ffdd43c461c2bb5f1dc6460fc82d276e1"
     },
     {
       "source": "vendor/core/test/math-golden-fixtures.cjs",
@@ -235,12 +345,12 @@
     {
       "source": "vendor/mobile/cat-button.js",
       "target": "vendor/mobile/cat-button.js",
-      "sha256": "e6db230770600bd38e0f4667128e277765629f6618cf3e17c854f43ea071594c"
+      "sha256": "2995de74b2b03a9859de7bdca6569621653bbf217e8d9169e0210f534456e69b"
     },
     {
       "source": "vendor/mobile/catalog-client.js",
       "target": "vendor/mobile/catalog-client.js",
-      "sha256": "c5158c948bc8af2157c57c0acb215e9576a4a1d418751bb319cc708feb9cc730"
+      "sha256": "3902706d2c97c231e1505d6ff12f6997e0e517e34c483309531be22cfa6d8f99"
     },
     {
       "source": "vendor/mobile/package.json",
@@ -250,12 +360,12 @@
     {
       "source": "vendor/mobile/pdf-footnotes.js",
       "target": "vendor/mobile/pdf-footnotes.js",
-      "sha256": "cd7ef93846f45e7a70490c01078f2e22d309724bda053dcbbea0222844e503dd"
+      "sha256": "637f14308d5677fd6c5cc95260ae8da544ad698ed5a9e759838f5edc58275c9b"
     },
     {
       "source": "vendor/mobile/pdf-headers.js",
       "target": "vendor/mobile/pdf-headers.js",
-      "sha256": "75d08ddc12846333143c3888925033b18f43a8b8495abe8fef0b67ac8332bea0"
+      "sha256": "15514b32b1a1e97e0c9c64df3f829eda8df55df32e73203abbf02fe89dcb8f57"
     },
     {
       "source": "vendor/mobile/pdf-numbered-displays.js",
@@ -265,12 +375,12 @@
     {
       "source": "vendor/mobile/pdf-outline-detection.js",
       "target": "vendor/mobile/pdf-outline-detection.js",
-      "sha256": "522db47da8000817e4b31f17ba26cba01c274472444a232af323e0d48e4697b0"
+      "sha256": "256417d739db3f50848fa179f0631390ef6a53a99b72552d7a2ca2b42882c01e"
     },
     {
       "source": "vendor/mobile/pdf-outline.js",
       "target": "vendor/mobile/pdf-outline.js",
-      "sha256": "3c02768b8b06d2c56b9f7c74fb603a72549a7381215734364033361da31d0898"
+      "sha256": "b655f9bff912a8f629937487a408beb0a57152320e2174a608c56a17e414887c"
     },
     {
       "source": "vendor/mobile/pdf-paper.js",
@@ -315,12 +425,12 @@
     {
       "source": "vendor/mobile/pdf-speech/pdf-math-bars.js",
       "target": "vendor/mobile/pdf-speech/pdf-math-bars.js",
-      "sha256": "ceefe5d7c0b31149abcdc600b93d628fb8777d4311eb55af941a02e50c38c037"
+      "sha256": "a3227effbad856759857108df96a27e61f51e91d92528685cf3c1b9d3566aab1"
     },
     {
       "source": "vendor/mobile/pdf-speech/pdf-math.js",
       "target": "vendor/mobile/pdf-speech/pdf-math.js",
-      "sha256": "1f7ef37285a6a1f368f3e3b9aedfb2e305732b07b5bcef0e5b2352e0d5515bea"
+      "sha256": "11f615fc3ff6b1a23b9bc7d73ca3e8548dc1f699858a9483b3ba8af3bd636029"
     },
     {
       "source": "vendor/mobile/pdf-speech/structured-math.js",
@@ -330,7 +440,7 @@
     {
       "source": "vendor/mobile/preparation-pool.js",
       "target": "vendor/mobile/preparation-pool.js",
-      "sha256": "4f7b7b73d9b18b0795fdf045379213199b9f12203d2b58945a68c9cd570f3d1c"
+      "sha256": "60957268786a1b21c9988403843567e623168b3e3770ed2d8afe0601bd73afa0"
     },
     {
       "source": "vendor/mobile/sentence-chunker.js",
@@ -340,7 +450,7 @@
     {
       "source": "vendor/mobile/speech-text.js",
       "target": "vendor/mobile/speech-text.js",
-      "sha256": "4dfd20787d709be38a4129d3d29a2bbb9521ed9391e3f1bffe3b90281199f858"
+      "sha256": "51a20d39365fc01894a2329f36e0c34d64d77dbb093f6a8f90eb1d19c1859083"
     }
   ]
 }

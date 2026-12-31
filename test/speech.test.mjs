@@ -37,3 +37,36 @@ test('missing local voice fails without using default remote voice',()=>{
 test('a new session does not inherit a paused end',()=>{
   const {player,spoken}=setup();player.start(queue);player.toggle();spoken[0].onend();player.start(queue);player.toggle();player.toggle();assert.equal(player.index,0);
 });
+
+test('closing a panel during a practice gap discards the source queue and pending repeat',async()=>{
+  const {player,spoken,errors}=setup();
+  player.start([{text:'One. Two.'}],0,{mode:'loop',gap:1});
+  const old=spoken[0];old.onend();assert.equal(player.practice.waiting,true);
+  player.stop(true);player.seek(0);
+  old.onend();old.onerror({error:'cancelled'});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(player.state,'idle');assert.equal(player.index,0);
+  assert.deepEqual(player.queue,[]);assert.equal(player.practice,null);
+  assert.equal(spoken.length,1);assert.deepEqual(errors,[]);
+});
+
+test('source switch cannot inherit a paused seek, end or pending zero-gap repeat',async()=>{
+  const {player,spoken,counts}=setup();
+  player.start(queue,0,{mode:2,gap:0});
+  spoken[0].onend();player.toggle();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(player.state,'paused');assert.equal(spoken.length,1);
+  player.seek(2);assert.equal(player.pendingStart,true);
+  player.stop(true);player.start([{text:'New sample.'}]);
+  spoken[0].onend();player.toggle();player.toggle();
+  assert.deepEqual(spoken.map(u=>u.text),['One.','New sample.']);
+  assert.equal(counts().resumed,1);assert.equal(player.state,'playing');
+  player.stop(true);
+});
+
+test('an immediate stop while rendering prevents the native utterance from being queued',()=>{
+  const {player,spoken}=setup();
+  player.onchange=()=>{if(player.state==='playing')player.stop(true);};
+  player.start(queue);
+  assert.equal(player.state,'idle');assert.deepEqual(player.queue,[]);assert.deepEqual(spoken,[]);
+});

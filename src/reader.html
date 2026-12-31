@@ -16,8 +16,8 @@
 <label>OpenRouter 会话密钥<input id="api-key" type="password" autocomplete="off" spellcheck="false" maxlength="512" placeholder="关闭面板后清除，不保存"></label>
 <label>模型<select id="api-preset"><option value="elevenlabs/eleven-multilingual-v2">ElevenLabs Multilingual v2</option><option value="elevenlabs/eleven-flash-v2.5">ElevenLabs Flash v2.5</option><option value="custom">自定义 OpenRouter 模型</option></select></label>
 <label><input type="checkbox" id="speech-strict">严格筛选端点</label>
-<label id="custom-model" hidden>模型 ID<input id="api-model" type="text" maxlength="160" spellcheck="false" value="elevenlabs/eleven-multilingual-v2"></label>
-<label>音色 ID<input id="api-voice" type="text" maxlength="160" value="sarah" spellcheck="false"></label>
+<label id="custom-model" hidden>模型 ID<input id="api-model" type="text" maxlength="160" spellcheck="false"></label>
+<label>音色 ID<input id="api-voice" type="text" maxlength="160" spellcheck="false"></label>
 <label><input id="api-consent" type="checkbox">允许将当前朗读范围的文字发送到 OpenRouter 及所选提供方，可能收费；请求强制 ZDR。</label>
 <button id="clear-key" type="button"><i data-lucide="trash-2"></i>清除密钥与音频缓存</button>
 <a href="https://openrouter.ai/docs/guides/features/zdr" target="_blank" rel="noreferrer noopener">服务方隐私政策</a>
@@ -29,6 +29,9 @@
 <button id="clear-mimo" type="button"><i data-lucide="trash-2"></i>清除密钥与音频缓存</button>
 <a href="https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN/" target="_blank" rel="noreferrer noopener">小米 MiMo 隐私政策</a>
 </div>
+<label>定时停止<select id="sleep-timer"><option value="0">关闭</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option><option value="chapter">本章结束（无目录时本段）</option></select></label>
+<span id="sleep-status" hidden></span>
+<label><input type="checkbox" id="volume-leveling">在线音量均衡（下一段生效）</label>
 <label>表格朗读策略<select id="table-mode"><option value="smart">智能：跳过长数字表格</option><option value="all">完整朗读表格</option><option value="skip">跳过已识别表格</option></select></label>
 <label><input id="table-repeat-headers" type="checkbox" checked>每行重复表头</label>
 <label>简单函数读法<select id="function-style" aria-label="简单函数读法"><option value="of">保留 of</option><option value="compact">省略 of</option></select></label>
